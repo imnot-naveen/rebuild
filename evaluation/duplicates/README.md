@@ -14,9 +14,23 @@ Use `description` as the only text input. `category`, `hoursFromAnchor` and `met
 - Normalize descriptions to Unicode NFC, trim leading and trailing whitespace, and collapse consecutive whitespace to one space. Preserve punctuation, numbers and casing before tokenization. Limit model input to 256 tokens including special tokens, use attention-mask mean pooling and L2-normalize the embedding. [Model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [Pinned Transformers.js example](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9)
 - Keep report text and embeddings in memory in the coordinator tab and its worker. External requests fetch static model assets. Keep report data out of persistent model caches and preserve the manual review form when initialization or inference fails.
 
-## Calibration exercise
+## Reproduce the evaluation
 
 1. Use token-set Jaccard similarity as the lexical baseline. Lowercase the preprocessed descriptions and tokenize on Unicode letters and numbers. Compare it with the dot product of the normalized embeddings, which is cosine similarity. Apply the same retrieval gates to both methods.
-2. Decide how to trade precision against recall before looking at held-out results. The calibration pairs include a copied report from a different household and several low-overlap repeats. Use those cases to explain what a similarity threshold can and cannot resolve, then lock one threshold per method using calibration scores only.
-3. On the held-out incidents, record retrieval recall, precision, recall and the true-positive, false-positive and false-negative counts for each method. Include retrieval misses in end-to-end recall and distinguish them from misses caused by scoring. Review concrete false positives and false negatives by pair ID.
-4. Record the exact Transformers.js version and browser/device, cold model initialization time, warm scoring time and memory for a 30-candidate batch. Run the review workflow with model loading blocked, and use the existing authorized review action to link a confirmed related report.
+2. From the repository root, run `npm exec -- vite --host 127.0.0.1 --port 5186`. Open `/evaluation/duplicates/` on that origin and choose **Run calibration**. The runner uses the same browser worker as the review screen and reports the calibration grid and the 30-candidate benchmark. For the memory snapshot, serve the page and worker with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` in Chromium.
+3. Lock the thresholds in [duplicate-scoring.ts](../../apps/web/src/duplicate-scoring.ts) before choosing **Run held-out evaluation**. The runner includes retrieval misses in end-to-end recall and reports misses from retrieval and scoring separately.
+
+## Results · 1 December 2026 session
+
+Calibration retrieved 22 of 24 confirmed repeats. For coordinator review, we chose the highest-recall option for each method on the calibration grid. At Jaccard 0.10 the baseline surfaced 18 repeats and 25 false positives. At cosine 0.35 the model surfaced 22 repeats and 25 false positives. `maple-culvert-2`, a confirmed repeat phrased differently, scored 0.083 and 0.503 respectively. `maple-culvert-5` copied the anchor's wording for a different household and scored 1.0 with both methods. The coordinator needs independent confirmation of the recipient and delivery need.
+
+The 32 held-out pairs contain 12 confirmed repeats. The category, time and distance gates retrieved 11 of those 12, for 91.7% retrieval recall.
+
+| Method | Threshold | True positives | False positives | False negatives | Precision | End-to-end recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Token-set Jaccard | 0.10 | 11 | 13 | 1 | 45.8% | 91.7% |
+| MiniLM cosine | 0.35 | 10 | 13 | 2 | 43.5% | 83.3% |
+
+Both methods surfaced `quarry-tram-3`, where another shift copied the same description for a different group, and `spruce-rooftop-1`, where a different building's rescue group needed the same supplies. They both missed `pond-clinic-7` because the same unfilled need was reported 74 hours later. The model also missed the retrieved paraphrase `finch-underpass-7`. The lexical baseline led on this sample. The prototype keeps embedding suggestions for coordinator review. Organizer feedback and a representative labelled dataset would be needed to choose a method for live use.
+
+Transformers.js 3.8.1 with one WASM thread, headless Chrome 158.0.8127.37 on Windows and a Ryzen 7 6800H. One run in a fresh browser profile at 390 px measured 43.1 s for cold model initialization and 820 ms for warm scoring of one anchor and 30 descriptions. Chromium reported about 97.6 MiB for the evaluation page and worker after scoring. This is a desktop snapshot including the page and runtime, with no mobile device, peak memory or slow-network measurement.

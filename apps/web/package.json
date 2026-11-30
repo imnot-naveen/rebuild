@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@auth0/auth0-react": "2.30.0",
+    "@huggingface/transformers": "3.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
