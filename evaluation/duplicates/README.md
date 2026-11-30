@@ -13,6 +13,7 @@ Use `description` as the only text input. `category`, `hoursFromAnchor` and `met
 - Use `Xenova/all-MiniLM-L6-v2` at `751bff37182d3f1213fa05d7196b954e230abad9` for both the model and tokenizer. Use the `q8` variant (`onnx/model_quantized.onnx`) with the WASM backend in a coordinator browser worker. The repository lists the model weights at about 23 MB. [Pinned model files](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9/onnx)
 - Normalize descriptions to Unicode NFC, trim leading and trailing whitespace, and collapse consecutive whitespace to one space. Preserve punctuation, numbers and casing before tokenization. Limit model input to 256 tokens including special tokens, use attention-mask mean pooling and L2-normalize the embedding. [Model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [Pinned Transformers.js example](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9)
 - Keep report text and embeddings in memory in the coordinator tab and its worker. External requests fetch static model assets. Keep report data out of persistent model caches and preserve the manual review form when initialization or inference fails.
+- The pinned npm toolchain skips the transitive `onnxruntime-node` install script, which downloads optional CUDA binaries on Linux. The browser worker uses the WASM runtime.
 
 ## Reproduce the evaluation
 
