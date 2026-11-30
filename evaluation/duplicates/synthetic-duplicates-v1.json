@@ -1,0 +1,185 @@
+{
+  "version": "synthetic-duplicates-v1",
+  "incidents": [
+    {
+      "id": "maple-culvert",
+      "split": "calibration",
+      "anchor": {"category":"drinking-water","description":"The Maple Court basement flooded. The family in unit 4 needs four cases of safe water for the next two days."},
+      "pairs": [
+        {"id":"maple-culvert-1","category":"drinking-water","description":"Need four boxes of bottled water for unit 4 at Maple Court after the basement flooded.","hoursFromAnchor":3,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same unit and delivery need"},
+        {"id":"maple-culvert-2","category":"drinking-water","description":"Our tap supply was shut off after water came through the lower level. Please bring drinking supplies to apartment four.","hoursFromAnchor":5,"metresFromAnchor":15,"isDuplicate":true,"evidence":"confirmed repeat from unit 4"},
+        {"id":"maple-culvert-3","category":"drinking-water","description":"Maple Court unit 6 needs four cases of safe water for the next two days.","hoursFromAnchor":-2,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different household next door"},
+        {"id":"maple-culvert-4","category":"drinking-water","description":"The cellar filled from the culvert and the water line is sealed. Could someone bring sealed bottles to flat four?","hoursFromAnchor":-4,"metresFromAnchor":75,"isDuplicate":true,"evidence":"same original household need"},
+        {"id":"maple-culvert-5","category":"drinking-water","description":"The Maple Court basement flooded. The family in unit 4 needs four cases of safe water for the next two days.","hoursFromAnchor":1,"metresFromAnchor":0,"isDuplicate":false,"evidence":"a second household copied the first report"},
+        {"id":"maple-culvert-6","category":"drinking-water","description":"The water from Monday ran out. Please send a new supply to unit 4.","hoursFromAnchor":76,"metresFromAnchor":20,"isDuplicate":false,"evidence":"separate replenishment need"},
+        {"id":"maple-culvert-7","category":"drinking-water","description":"Our basement flooded at Alder Court and apartment four has no drinking water.","hoursFromAnchor":8,"metresFromAnchor":3900,"isDuplicate":false,"evidence":"another apartment block"},
+        {"id":"maple-culvert-8","category":"blankets","description":"Bring blankets to unit 4 at Maple Court after the flood.","hoursFromAnchor":4,"metresFromAnchor":20,"isDuplicate":false,"evidence":"different need"}
+      ]
+    },
+    {
+      "id": "heron-causeway",
+      "split": "calibration",
+      "anchor": {"category":"meal-packs","description":"Two volunteers at the Heron Causeway barrier need dinner for tonight’s shift."},
+      "pairs": [
+        {"id":"heron-causeway-1","category":"meal-packs","description":"Two volunteers at the Heron Causeway barrier need dinner for the morning shift.","hoursFromAnchor":1,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different shift and meal"},
+        {"id":"heron-causeway-2","category":"meal-packs","description":"Send two evening meals for the pair staffing the roadblock by the flooded crossing.","hoursFromAnchor":3,"metresFromAnchor":5,"isDuplicate":true,"evidence":"same barrier shift"},
+        {"id":"heron-causeway-3","category":"meal-packs","description":"Meals for two stranded drivers waiting at the barrier.","hoursFromAnchor":-6,"metresFromAnchor":20,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"heron-causeway-4","category":"meal-packs","description":"The barrier crew on the causeway missed the meal truck. Both of us still need supper tonight.","hoursFromAnchor":2,"metresFromAnchor":2950,"isDuplicate":true,"evidence":"same crew reported from temporary staging"},
+        {"id":"heron-causeway-5","category":"drinking-water","description":"The overnight crew at Heron Causeway requests drinking water.","hoursFromAnchor":2,"metresFromAnchor":5,"isDuplicate":false,"evidence":"different supply"},
+        {"id":"heron-causeway-6","category":"meal-packs","description":"Four takeaway dinners for the drainage crew at the Heron north gate.","hoursFromAnchor":10,"metresFromAnchor":150,"isDuplicate":false,"evidence":"different response crew"},
+        {"id":"heron-causeway-7","category":"meal-packs","description":"Two volunteers at the Heron Causeway barrier need dinner for tonight’s shift.","hoursFromAnchor":0,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same shift request resubmitted"},
+        {"id":"heron-causeway-8","category":"meal-packs","description":"Could we have two cold meals delivered to the Heron bus stop for a family?","hoursFromAnchor":6,"metresFromAnchor":740,"isDuplicate":false,"evidence":"different recipients"}
+      ]
+    },
+    {
+      "id": "reed-classroom",
+      "split": "calibration",
+      "anchor": {"category":"blankets","description":"Six dry blankets for the displaced residents sleeping in Room Eight of the Reed school."},
+      "pairs": [
+        {"id":"reed-classroom-1","category":"blankets","description":"Six beds in classroom 8 need warm covers tonight. The ones brought in from home are soaked.","hoursFromAnchor":14,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same assigned classroom and incident"},
+        {"id":"reed-classroom-2","category":"blankets","description":"Six dry blankets for the displaced residents sleeping in Room Nine of the Reed school.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different classroom"},
+        {"id":"reed-classroom-3","category":"hygiene-kits","description":"We need towels for six people sleeping in Reed school Room Eight.","hoursFromAnchor":1,"metresFromAnchor":0,"isDuplicate":false,"evidence":"another type of help"},
+        {"id":"reed-classroom-4","category":"blankets","description":"The drafty reception hall at Reed School needs six blankets for people waiting for transport.","hoursFromAnchor":4,"metresFromAnchor":40,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"reed-classroom-5","category":"blankets","description":"Please top up room eight at the school with six dry bedcovers.","hoursFromAnchor":1,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same original classroom need"},
+        {"id":"reed-classroom-6","category":"blankets","description":"Six dry blankets needed in the lower gym at Juniper Academy.","hoursFromAnchor":-2,"metresFromAnchor":2400,"isDuplicate":false,"evidence":"different school"},
+        {"id":"reed-classroom-7","category":"blankets","description":"Room Eight requests more blankets for six evacuees arriving on the new bus.","hoursFromAnchor":80,"metresFromAnchor":5,"isDuplicate":false,"evidence":"new arrivals and need"},
+        {"id":"reed-classroom-8","category":"blankets","description":"The Reed dorm group has wet bedding and no spares. Could a box of six go to Room 8?","hoursFromAnchor":12,"metresFromAnchor":290,"isDuplicate":true,"evidence":"repeat from the classroom lead"}
+      ]
+    },
+    {
+      "id": "linden-ferry",
+      "split": "calibration",
+      "anchor": {"category":"hygiene-kits","description":"The Linden ferry intake desk requests hygiene kits for 18 passengers newly moved ashore from the morning boat."},
+      "pairs": [
+        {"id":"linden-ferry-1","category":"hygiene-kits","description":"The Linden ferry intake desk requests hygiene kits for 18 passengers newly moved ashore from the evening boat.","hoursFromAnchor":3,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different arrival cohort"},
+        {"id":"linden-ferry-2","category":"hygiene-kits","description":"Eighteen people from the first landing are still waiting for soap and wash supplies at the pier intake table.","hoursFromAnchor":4,"metresFromAnchor":250,"isDuplicate":true,"evidence":"same intake cohort"},
+        {"id":"linden-ferry-3","category":"cleaning-kits","description":"Linden ferry staff need cleaning supplies to disinfect their deck before reopening.","hoursFromAnchor":6,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different use"},
+        {"id":"linden-ferry-4","category":"hygiene-kits","description":"Morning crossing group at Linden arrived without wash bags. The intake team has eighteen on its list.","hoursFromAnchor":-1,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same morning manifest"},
+        {"id":"linden-ferry-5","category":"hygiene-kits","description":"Eighteen replacement hygiene kits for people newly arriving by road at the Linden ferry desk.","hoursFromAnchor":20,"metresFromAnchor":40,"isDuplicate":false,"evidence":"different intake list"},
+        {"id":"linden-ferry-6","category":"hygiene-kits","description":"Could we get enough packets of soap and brushes for the ferry crew to share?","hoursFromAnchor":3,"metresFromAnchor":0,"isDuplicate":false,"evidence":"staff request"},
+        {"id":"linden-ferry-7","category":"hygiene-kits","description":"We are following up on the unfilled morning ferry wash-kit request for those same 18 names.","hoursFromAnchor":73,"metresFromAnchor":700,"isDuplicate":true,"evidence":"same need reported again beyond the time filter"},
+        {"id":"linden-ferry-8","category":"hygiene-kits","description":"Passengers from the Ash quay landing are requesting personal care kits.","hoursFromAnchor":1,"metresFromAnchor":3300,"isDuplicate":false,"evidence":"different landing"}
+      ]
+    },
+    {
+      "id": "foxhill-generator",
+      "split": "calibration",
+      "anchor": {"category":"drinking-water","description":"One case of drinking water for the Foxhill power crew repairing the east generator before the morning handover."},
+      "pairs": [
+        {"id":"foxhill-generator-1","category":"drinking-water","description":"One case of drinking water for the Foxhill power crew repairing the west generator before the morning handover.","hoursFromAnchor":-1,"metresFromAnchor":15,"isDuplicate":false,"evidence":"different work crew"},
+        {"id":"foxhill-generator-2","category":"utility-water","description":"Water to flush the coolant reservoir on the east generator, not for drinking.","hoursFromAnchor":3,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different task"},
+        {"id":"foxhill-generator-3","category":"drinking-water","description":"The technicians at the backup unit by the eastern gate have run out of bottles. They are still waiting for a case.","hoursFromAnchor":-4,"metresFromAnchor":260,"isDuplicate":true,"evidence":"same repair crew"},
+        {"id":"foxhill-generator-4","category":"drinking-water","description":"A case of bottled water for the Foxhill crew that just arrived for the evening handover.","hoursFromAnchor":6,"metresFromAnchor":50,"isDuplicate":false,"evidence":"different shift"},
+        {"id":"foxhill-generator-5","category":"drinking-water","description":"Foxhill east power team asks for a box of sealed water while they finish their repair.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same repair crew and shift"},
+        {"id":"foxhill-generator-6","category":"drinking-water","description":"One case of drinking water for the Foxhill power crew repairing the east generator before the morning handover.","hoursFromAnchor":0,"metresFromAnchor":0,"isDuplicate":false,"evidence":"copied wording from a supply crew serving itself"},
+        {"id":"foxhill-generator-7","category":"drinking-water","description":"One box of bottles for displaced families at the Foxhill lobby.","hoursFromAnchor":8,"metresFromAnchor":500,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"foxhill-generator-8","category":"drinking-water","description":"We still need sealed drinks at the damaged unit near the east entrance. Nobody collected the last request.","hoursFromAnchor":5,"metresFromAnchor":40,"isDuplicate":true,"evidence":"same open request"}
+      ]
+    },
+    {
+      "id": "kestrel-carpark",
+      "split": "calibration",
+      "anchor": {"category":"blankets","description":"A family being moved out of the lower garage at Kestrel Tower asks for two blankets for the children."},
+      "pairs": [
+        {"id":"kestrel-carpark-1","category":"blankets","description":"Both kids from the flooded parking level are shivering during evacuation. The adults ask for warm covers.","hoursFromAnchor":9,"metresFromAnchor":120,"isDuplicate":true,"evidence":"same family and evacuation"},
+        {"id":"kestrel-carpark-2","category":"blankets","description":"A family being moved out of the lower garage at Kestrel Tower asks for two blankets for the children.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":false,"evidence":"two families used the same intake wording"},
+        {"id":"kestrel-carpark-3","category":"blankets","description":"Two blankets for the siblings waiting in the upper car park shuttle line.","hoursFromAnchor":1,"metresFromAnchor":80,"isDuplicate":false,"evidence":"different family"},
+        {"id":"kestrel-carpark-4","category":"blankets","description":"Kestrel lower ramp evacuation, two dry blankets for our children, as requested at the barrier.","hoursFromAnchor":8,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same family and request"},
+        {"id":"kestrel-carpark-5","category":"drinking-water","description":"There are two children soaked at the lower ramp and the family needs immediate drinking water.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different supply"},
+        {"id":"kestrel-carpark-6","category":"blankets","description":"Extra covers for two more children who reached Kestrel on the late bus.","hoursFromAnchor":16,"metresFromAnchor":180,"isDuplicate":false,"evidence":"new arrivals"},
+        {"id":"kestrel-carpark-7","category":"blankets","description":"Blankets for the Clark garage evacuees, two children in a stranded car.","hoursFromAnchor":5,"metresFromAnchor":4100,"isDuplicate":false,"evidence":"different evacuation"},
+        {"id":"kestrel-carpark-8","category":"blankets","description":"The parking attendant filed a request for two warm blankets for the family we are escorting from the lower level.","hoursFromAnchor":6,"metresFromAnchor":0,"isDuplicate":true,"evidence":"attendant and family report same need"}
+      ]
+    },
+    {
+      "id": "willow-library",
+      "split": "calibration",
+      "anchor": {"category":"meal-packs","description":"Seven ready-to-eat meals for the people stranded behind the Willow Library returns desk."},
+      "pairs": [
+        {"id":"willow-library-1","category":"meal-packs","description":"Meals for library employees at the Willow branch break room. Seven people working.","hoursFromAnchor":4,"metresFromAnchor":110,"isDuplicate":false,"evidence":"different group"},
+        {"id":"willow-library-2","category":"meal-packs","description":"The seven sheltering by the book drop can’t use a stove. Please send food they can eat cold.","hoursFromAnchor":6,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same sheltered group"},
+        {"id":"willow-library-3","category":"meal-packs","description":"Seven ready-to-eat meals for the people stranded behind the Willow Library service desk.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":false,"evidence":"another intake group by a different desk"},
+        {"id":"willow-library-4","category":"drinking-water","description":"Seven portions of water are needed beside the outside returns slot.","hoursFromAnchor":7,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different supply and recipients"},
+        {"id":"willow-library-5","category":"meal-packs","description":"Please bring prepared food to the group behind the returns counter at Willow, seven portions.","hoursFromAnchor":2,"metresFromAnchor":50,"isDuplicate":true,"evidence":"same group and meal"},
+        {"id":"willow-library-6","category":"meal-packs","description":"Still waiting for the seven dinners we called in from the library while sheltering behind the book return.","hoursFromAnchor":-5,"metresFromAnchor":0,"isDuplicate":true,"evidence":"repeat of meal order"},
+        {"id":"willow-library-7","category":"meal-packs","description":"Seven shelf-stable meals for readers waiting outside Willow Library.","hoursFromAnchor":-24,"metresFromAnchor":400,"isDuplicate":false,"evidence":"different group and service point"},
+        {"id":"willow-library-8","category":"meal-packs","description":"Can you send seven snacks to the reopened returns desk for the cleanup volunteers?","hoursFromAnchor":96,"metresFromAnchor":450,"isDuplicate":false,"evidence":"different recipients and later work"}
+      ]
+    },
+    {
+      "id": "marten-lane",
+      "split": "calibration",
+      "anchor": {"category":"hygiene-kits","description":"The three households evacuated from Marten Lane numbers 12 to 16 need one basic hygiene kit each."},
+      "pairs": [
+        {"id":"marten-lane-1","category":"hygiene-kits","description":"The three households evacuated from Marten Lane numbers 2 to 6 need one basic hygiene kit each.","hoursFromAnchor":5,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different addresses"},
+        {"id":"marten-lane-2","category":"hygiene-kits","description":"Please bring wash packs for the families from 12, 14 and 16 on Marten. They registered together.","hoursFromAnchor":1,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same addresses and need"},
+        {"id":"marten-lane-3","category":"hygiene-kits","description":"Number 16 on Marten Lane has three cleanup workers asking for hygiene supplies.","hoursFromAnchor":4,"metresFromAnchor":40,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"marten-lane-4","category":"cleaning-kits","description":"Three boxes of surface cleaner for Marten Lane numbers 12 to 16.","hoursFromAnchor":-3,"metresFromAnchor":60,"isDuplicate":false,"evidence":"different supply"},
+        {"id":"marten-lane-5","category":"hygiene-kits","description":"The field lead requests soap packs for the same three evacuated homes, 12 through 16.","hoursFromAnchor":1,"metresFromAnchor":3200,"isDuplicate":true,"evidence":"same need with a position from a remote intake desk"},
+        {"id":"marten-lane-6","category":"hygiene-kits","description":"Please hold three wash packs for households from Cedar Road at the Marten pickup tent.","hoursFromAnchor":2,"metresFromAnchor":70,"isDuplicate":false,"evidence":"different households"},
+        {"id":"marten-lane-7","category":"hygiene-kits","description":"An extra set of hygiene packs is needed at 12 to 16 now that more family members are back.","hoursFromAnchor":80,"metresFromAnchor":60,"isDuplicate":false,"evidence":"separate replenishment"},
+        {"id":"marten-lane-8","category":"hygiene-kits","description":"We were moved out of 12–16 Marten Lane and the three houses still need toiletries.","hoursFromAnchor":7,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same original group"}
+      ]
+    },
+    {
+      "id": "quarry-tram",
+      "split": "held-out",
+      "anchor": {"category":"meal-packs","description":"At the disabled Quarry tram, the driver asks for five meal packs for passengers waiting on the replacement bus."},
+      "pairs": [
+        {"id":"quarry-tram-1","category":"meal-packs","description":"The people still stuck on the old streetcar need something ready to eat. The operator counted five.","hoursFromAnchor":6,"metresFromAnchor":30,"isDuplicate":true,"evidence":"same five passengers"},
+        {"id":"quarry-tram-2","category":"meal-packs","description":"Five meal packs for passengers waiting for the next regular tram near Quarry station.","hoursFromAnchor":8,"metresFromAnchor":35,"isDuplicate":false,"evidence":"different passenger group"},
+        {"id":"quarry-tram-3","category":"meal-packs","description":"At the disabled Quarry tram, the driver asks for five meal packs for passengers waiting on the replacement bus.","hoursFromAnchor":0,"metresFromAnchor":0,"isDuplicate":false,"evidence":"copied by a later shift serving a new group"},
+        {"id":"quarry-tram-4","category":"meal-packs","description":"Could you send food for the five stranded riders on the tram that broke down at Quarry?","hoursFromAnchor":4,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same riders"},
+        {"id":"quarry-tram-5","category":"meal-packs","description":"Please bring five meal packs to the replacement bus crew and dispatchers.","hoursFromAnchor":-1,"metresFromAnchor":200,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"quarry-tram-6","category":"drinking-water","description":"Water bottles for five riders who haven’t left the broken tram.","hoursFromAnchor":3,"metresFromAnchor":250,"isDuplicate":false,"evidence":"a separate supply request"},
+        {"id":"quarry-tram-7","category":"meal-packs","description":"Five passengers from the broken-down tram still need food while transport is being arranged.","hoursFromAnchor":-5,"metresFromAnchor":20,"isDuplicate":true,"evidence":"same order from transport desk"},
+        {"id":"quarry-tram-8","category":"meal-packs","description":"Five meals for workers clearing debris from the tram track.","hoursFromAnchor":12,"metresFromAnchor":850,"isDuplicate":false,"evidence":"different work crew"}
+      ]
+    },
+    {
+      "id": "spruce-rooftop",
+      "split": "held-out",
+      "anchor": {"category":"blankets","description":"Four dry blankets for the rooftop rescue group from Spruce Flats building C."},
+      "pairs": [
+        {"id":"spruce-rooftop-1","category":"blankets","description":"Four dry blankets for the rooftop rescue group from Spruce Flats building D.","hoursFromAnchor":4,"metresFromAnchor":150,"isDuplicate":false,"evidence":"different building and rescue group"},
+        {"id":"spruce-rooftop-2","category":"blankets","description":"The four evacuees lifted from block C have wet bedding. Can the intake team hand out warm covers?","hoursFromAnchor":-2,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same rescue group"},
+        {"id":"spruce-rooftop-3","category":"blankets","description":"We need four blankets for block C ground-floor residents who walked to the clinic.","hoursFromAnchor":5,"metresFromAnchor":40,"isDuplicate":false,"evidence":"different evacuation group"},
+        {"id":"spruce-rooftop-4","category":"blankets","description":"Dry bedding for a roof rescue at Spruce Hollow Estate building C.","hoursFromAnchor":7,"metresFromAnchor":4000,"isDuplicate":false,"evidence":"different estate"},
+        {"id":"spruce-rooftop-5","category":"blankets","description":"Blankets are still pending for four people rescued from the top of building C.","hoursFromAnchor":9,"metresFromAnchor":500,"isDuplicate":true,"evidence":"same evacuees at a secondary intake"},
+        {"id":"spruce-rooftop-6","category":"first-aid-kits","description":"Four sterile dressings for the building C roof rescue group.","hoursFromAnchor":10,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different need"},
+        {"id":"spruce-rooftop-7","category":"blankets","description":"We used the blankets. The same rescue group now needs a fresh set after the second downpour.","hoursFromAnchor":80,"metresFromAnchor":0,"isDuplicate":false,"evidence":"new need after the original was filled"},
+        {"id":"spruce-rooftop-8","category":"blankets","description":"Four dry blankets for the rooftop rescue group from Spruce Flats building C.","hoursFromAnchor":0,"metresFromAnchor":0,"isDuplicate":true,"evidence":"original report retried"}
+      ]
+    },
+    {
+      "id": "pond-clinic",
+      "split": "held-out",
+      "anchor": {"category":"hygiene-kits","description":"Pond Street Clinic needs ten personal wash kits for the evacuees assigned to the old physiotherapy wing."},
+      "pairs": [
+        {"id":"pond-clinic-1","category":"hygiene-kits","description":"People bedding down in the former rehab wing need a way to wash. Intake has ten names.","hoursFromAnchor":5,"metresFromAnchor":40,"isDuplicate":true,"evidence":"same temporary wing and intake"},
+        {"id":"pond-clinic-2","category":"hygiene-kits","description":"Pond Street Clinic needs ten personal wash kits for the evacuees assigned to the waiting-room wing.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different wing and intake"},
+        {"id":"pond-clinic-3","category":"cleaning-kits","description":"We need ten cleaning packs to disinfect surfaces in the old physiotherapy wing.","hoursFromAnchor":3,"metresFromAnchor":0,"isDuplicate":false,"evidence":"another supply"},
+        {"id":"pond-clinic-4","category":"hygiene-kits","description":"Ten shower packs for clinic staff washing after their shift.","hoursFromAnchor":1,"metresFromAnchor":50,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"pond-clinic-5","category":"hygiene-kits","description":"Ten hygiene sets are still outstanding for the group in the clinic’s former physio ward.","hoursFromAnchor":3,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same opening order"},
+        {"id":"pond-clinic-6","category":"hygiene-kits","description":"Can the ten new families in the physiotherapy wing receive soap? They arrived after the previous group left.","hoursFromAnchor":6,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different intake group"},
+        {"id":"pond-clinic-7","category":"hygiene-kits","description":"Reopening the still-unfilled request for the original ten evacuees in the former rehab ward.","hoursFromAnchor":74,"metresFromAnchor":10,"isDuplicate":true,"evidence":"same outstanding request beyond the time filter"},
+        {"id":"pond-clinic-8","category":"hygiene-kits","description":"The Pond Clinic mobile unit needs toiletries at the car park for patients who will leave today.","hoursFromAnchor":-2,"metresFromAnchor":700,"isDuplicate":false,"evidence":"different service group"}
+      ]
+    },
+    {
+      "id": "finch-underpass",
+      "split": "held-out",
+      "anchor": {"category":"drinking-water","description":"The Finch underpass pickup team requests three cases of safe water for the cyclists waiting by the west stairs."},
+      "pairs": [
+        {"id":"finch-underpass-1","category":"drinking-water","description":"The Finch underpass pickup team requests three cases of safe water for the walkers waiting by the east stairs.","hoursFromAnchor":-1,"metresFromAnchor":0,"isDuplicate":false,"evidence":"different pickup group"},
+        {"id":"finch-underpass-2","category":"drinking-water","description":"Those stranded with their bikes on the west side have nothing safe to drink. Please send three boxes.","hoursFromAnchor":2,"metresFromAnchor":0,"isDuplicate":true,"evidence":"same cyclists at west stairs"},
+        {"id":"finch-underpass-3","category":"drinking-water","description":"Send three cases of water to the pavement crew working on the west stairs.","hoursFromAnchor":7,"metresFromAnchor":200,"isDuplicate":false,"evidence":"different recipients"},
+        {"id":"finch-underpass-4","category":"meal-packs","description":"The west steps need three cases of energy bars for the cyclists waiting there.","hoursFromAnchor":3,"metresFromAnchor":200,"isDuplicate":false,"evidence":"separate supply"},
+        {"id":"finch-underpass-5","category":"drinking-water","description":"Bottled water required for the group with bicycles at the western exit. Three cases requested by the pickup lead.","hoursFromAnchor":-5,"metresFromAnchor":40,"isDuplicate":true,"evidence":"same request from pickup lead"},
+        {"id":"finch-underpass-6","category":"drinking-water","description":"Three cases of drinking water for cyclists at the Finch cross-town bridge.","hoursFromAnchor":2,"metresFromAnchor":3300,"isDuplicate":false,"evidence":"different pickup site"},
+        {"id":"finch-underpass-7","category":"drinking-water","description":"Can unopened drinks be dropped at the bike assembly point on the west side of the flooded subway?","hoursFromAnchor":4,"metresFromAnchor":75,"isDuplicate":true,"evidence":"same group and delivery need"},
+        {"id":"finch-underpass-8","category":"drinking-water","description":"A second cycling club just reached the west stairs and needs three cases of drinking water.","hoursFromAnchor":7,"metresFromAnchor":0,"isDuplicate":false,"evidence":"new group"}
+      ]
+    }
+  ]
+}
