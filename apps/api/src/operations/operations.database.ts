@@ -14,7 +14,7 @@ export class OperationsDatabase implements OnModuleDestroy {
   private readonly connection = process.env.DATABASE_URL
     ? new Pool({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 2000 })
     : undefined;
-  private readonly matchingConnection = process.env.DATABASE_URL
+  private readonly suggestionsConnection = process.env.DATABASE_URL
     ? new Pool({
       connectionString: process.env.DATABASE_URL,
       max: 4,
@@ -26,7 +26,7 @@ export class OperationsDatabase implements OnModuleDestroy {
   constructor() {
     const logger = new Logger(OperationsDatabase.name);
     this.connection?.on('error', (error) => logger.error(error.message));
-    this.matchingConnection?.on('error', (error) => logger.error(error.message));
+    this.suggestionsConnection?.on('error', (error) => logger.error(error.message));
   }
 
   get pool(): Pool {
@@ -36,13 +36,13 @@ export class OperationsDatabase implements OnModuleDestroy {
     return this.connection;
   }
 
-  get matchingPool(): Pool {
-    if (!this.matchingConnection) throw new ServiceUnavailableException('Operations database is unavailable');
-    return this.matchingConnection;
+  get suggestionsPool(): Pool {
+    if (!this.suggestionsConnection) throw new ServiceUnavailableException('Operations database is unavailable');
+    return this.suggestionsConnection;
   }
 
   async onModuleDestroy() {
-    await Promise.all([this.connection?.end(), this.matchingConnection?.end()]);
+    await Promise.all([this.connection?.end(), this.suggestionsConnection?.end()]);
   }
 
   async lockActiveEvent(client: PoolClient, eventId: string) {

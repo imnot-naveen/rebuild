@@ -32,6 +32,7 @@ async function main() {
   await migrate(operations, 'operations/006-stock-matching.sql');
   await migrate(operations, 'operations/007-delivery-records.sql');
   await migrate(operations, 'operations/008-assignment-audit.sql');
+  await migrate(operations, 'operations/009-duplicate-candidates.sql');
   await migrate(access, 'access/001-resident-membership.sql');
 }
 

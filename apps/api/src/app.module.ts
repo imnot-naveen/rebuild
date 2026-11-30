@@ -7,6 +7,7 @@ import { MatchingClient } from './matching/matching-client';
 import { OperationsDatabase } from './operations/operations.database';
 import { OperationsErrorFilter } from './operations/operations-http';
 import { AccessClient } from './requests/access-client';
+import { DuplicateCandidatesRepository } from './requests/duplicate-candidates.repository';
 import { RequestsController } from './requests/requests.controller';
 import { RequestsRepository } from './requests/requests.repository';
 import { StockLotsController } from './stock/stock-lots.controller';
@@ -51,6 +52,6 @@ class EventAccessController {
   controllers: [HealthController, AuthCheckController, EventAccessController, RequestsController, StockLotsController,
     AssignmentsController],
   providers: [AccessTokenVerifier, AccessClient, OperationsDatabase, RequestsRepository, StockLotsRepository,
-    MatchSnapshotsRepository, MatchingClient, AssignmentsRepository],
+    MatchSnapshotsRepository, MatchingClient, AssignmentsRepository, DuplicateCandidatesRepository],
 })
 export class AppModule {}

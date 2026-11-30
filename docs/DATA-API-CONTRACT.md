@@ -67,6 +67,7 @@ Paths are relative to `/v1/events/{eventId}`. Resolve the actor and role from th
 | `GET /stock-lots`, `GET /stock-lots/{id}` | Coordinator. List supports category filter. | `200` lot list or detail |
 | `PATCH /stock-lots/{id}` | Coordinator. Version, updated received quantity or location, and reason for a quantity adjustment. | `200` updated lot |
 | `GET /requests/{id}/matches` | Coordinator. Verified request. Filter compatible available lots and rank a bounded snapshot. | `200` request version, allocatable quantity, policy version and ranked candidates |
+| `GET /requests/{id}/duplicate-candidates` | Coordinator. Read a bounded set of reports that may describe the same need. | `200` source request version and candidate reports, with `Cache-Control: no-store` |
 | `POST /assignments` | Coordinator. Request ID and version, lot ID, volunteer ID, quantity and optional instructions. | `201` assignment with current quantities |
 | `GET /assignments`, `GET /assignments/{id}` | Coordinator or assigned volunteer. List supports assignment state filter. | `200` scoped assignments or assignment detail |
 | `POST /assignments/{id}/acceptance` | Assigned volunteer. Version. Assigned → accepted. | `200` updated assignment |
@@ -79,6 +80,8 @@ Validate IDs, enum values, required nonblank text, integer quantities in the dat
 The demo accepts `routine`, `urgent` and `critical` for verification and the queue's urgency filter. A verification carries `confirmedQuantity`, `urgency`, `source` with a `type` and synthetic `reference`, and `rationale`. The demo source types are `shelter_intake` and `field_lead`. Review actions advance the request version and append activity with that version. Coordinator detail includes protected verification notes, actor IDs and related request IDs. Resident detail includes the questions, replies, confirmed quantity and urgency, and any resident-facing rejection reason.
 
 Verified request detail includes `fulfilment` with `deliveredQuantity` and `outstandingQuantity`. Coordinator detail also reports `allocatableQuantity`.
+
+Duplicate candidate reads require an active event. They return `{ requestVersion, candidates }`, where `requestVersion` is the source request's version at retrieval. Each candidate has `id`, `description`, `quantity`, `reviewState`, `createdAt` and `distanceMetres`. The demo searches non-rejected reports in the same event and category, within 3 km and 72 hours of the source report in either direction. It returns up to 30 other reports, ordered by distance, absolute time difference and ID. A visible source with no candidates returns an empty array. The coordinator uses the existing related-reports or rejection action to record a reviewed decision.
 
 Stock entry accepts `category`, `unit`, `receivedQuantity` and `location` with `latitude` and `longitude`. Create, list and detail return `receivedQuantity`, `reservedQuantity`, `deliveredQuantity` and `availableQuantity`. The list returns `{ stockLots, nextCursor }`. Exact stock location is available through coordinator detail.
 

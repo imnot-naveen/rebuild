@@ -15,7 +15,7 @@ export class MatchSnapshotsRepository {
   constructor(private readonly database: OperationsDatabase) {}
 
   async read(eventId: string, requestId: string) {
-    const { rows } = await this.database.matchingPool.query<SnapshotRow>(
+    const { rows } = await this.database.suggestionsPool.query<SnapshotRow>(
       `WITH request AS (
          SELECT r.version, r.review_state, r.event_id, r.category_code, c.unit, r.location,
                 GREATEST(0, r.verified_quantity - totals.delivered - totals.held)::integer AS allocatable

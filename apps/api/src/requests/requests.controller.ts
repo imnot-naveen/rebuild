@@ -17,6 +17,7 @@ import { MatchingClient } from '../matching/matching-client';
 import { parsePage } from '../operations/input';
 import { OperationsErrorFilter, requireIdempotencyKey } from '../operations/operations-http';
 import { AccessClient } from './access-client';
+import { DuplicateCandidatesRepository } from './duplicate-candidates.repository';
 import { parseReport, parseReviewState } from './report';
 import { RequestsRepository } from './requests.repository';
 import { parseReviewAction, parseReviewCommand, parseUrgency } from './review';
@@ -29,6 +30,7 @@ export class RequestsController {
     private readonly requests: RequestsRepository,
     private readonly matchSnapshots: MatchSnapshotsRepository,
     private readonly matching: MatchingClient,
+    private readonly duplicateCandidates: DuplicateCandidatesRepository,
   ) {}
 
   @Post()
@@ -96,6 +98,17 @@ export class RequestsController {
     await this.access.requireCoordinator(eventId, authorization);
     const { requestVersion, allocatableQuantity, candidates } = await this.matchSnapshots.read(eventId, requestId);
     return { requestVersion, allocatableQuantity, ...await this.matching.rank({ allocatableQuantity, candidates }) };
+  }
+
+  @Get(':requestId/duplicate-candidates')
+  @Header('Cache-Control', 'no-store')
+  async candidates(
+    @Param('eventId', ParseUUIDPipe) eventId: string,
+    @Param('requestId', ParseUUIDPipe) requestId: string,
+    @Headers('authorization') authorization: string | undefined,
+  ) {
+    await this.access.requireCoordinator(eventId, authorization);
+    return this.duplicateCandidates.read(eventId, requestId);
   }
 
   @Get(':requestId')

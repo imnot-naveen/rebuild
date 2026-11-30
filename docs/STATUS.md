@@ -1,7 +1,7 @@
 # Rebuild status
 
-- Updated 25 November 2026, Asia/Colombo
-- Current milestone M2
+- Updated 30 November 2026, Asia/Colombo
+- M3 acceptance demonstrated locally. R09 kickoff brought forward from M4.
 - R00 — DONE
 - R01 — DONE
 - R02a — DONE
@@ -11,13 +11,23 @@
 - R05 — DONE
 - R06 — DONE
 - R07 — DONE
-- Branch `feat/assignments/r07-volunteer-flow`
+- R08 — DONE
+- R09 — IN_PROGRESS
+- Branch `feat/requests/r09-duplicate-candidates`
 
 ## Progress
 
 The [product contract](PRODUCT-CONTRACT.md) and [data and API contract](DATA-API-CONTRACT.md) are merged into `main`. R02a adds a NestJS API and React/Vite app in an npm workspace pinned to Node.js 24.18.1. The [README](../README.md) covers local setup and checks. GitHub Actions builds both apps and runs the smoke tests against the same Compose service used locally.
 
 Naveen chose a microservices backend. The [service boundaries and delivery sequence](ARCHITECTURE.md) are merged into `main`. The existing API is the starting point for Relief Operations.
+
+## R09 duplicate-report candidates · 30 November 2026
+
+- Branched from `origin/main` at `b8d71bb` after the volunteer workflow in [PR #16](https://github.com/imnot-naveen/rebuild/pull/16) and offline drafts in [PR #17](https://github.com/imnot-naveen/rebuild/pull/17) merged.
+- The assistant added a read-only coordinator endpoint. Relief Operations selects up to 30 non-rejected reports in the same active event and category, within 3 km and 72 hours of the source. The response carries descriptions, review context and distance without sending exact coordinates or resident IDs. The distance and time windows are provisional demo values. Review them on calibration incidents and confirm suitability with an organizer before live use.
+- The assistant froze [96 synthetic English pairs](../evaluation/duplicates/synthetic-duplicates-v1.json) with 64 calibration and 32 held-out pairs split by incident. Checked label counts, unique identities and wording reuse across incidents. The [evaluation protocol](../evaluation/duplicates/README.md) pins the quantized model and tokenizer revision and records preprocessing, label rules and the threshold exercise.
+- Both workspace builds passed. Migrations ran twice against disposable PostgreSQL 17.6 and PostGIS 3.7.0. All 30 API checks passed, using the committed smoke and transaction tests for the two locally edited files. The new HTTP case covers access, revocation and outage, event isolation, all retrieval filters, deterministic ordering, privacy, the candidate cap and a read with no candidates.
+- The worker and coordinator suggestions screen, lexical and embedding scores, final precision and recall, and browser measurements remain open. Focused time was not measured.
 
 ## R08 offline drafts · 26 November 2026
 
@@ -44,7 +54,7 @@ The assistant implemented and verified the routine R02a scaffolding. The R02a al
 
 ## Next action
 
-R08 adds the PWA shell and account-scoped offline request drafts. Start with the draft lifecycle and decide how the browser retains the original operation key when it cannot confirm a submission. Demonstrate that one resident can reopen and send a saved draft and that another account on the same device cannot see it.
+Naveen's R09 exercise is to compare token overlap with cosine similarity on the calibration split and choose a threshold for each. Start with `maple-culvert-2` and `maple-culvert-5`. Explain why a paraphrase of the same need should surface and why identical wording from a second household requires independent confirmation. Lock the thresholds before scoring the held-out split, then wire the browser worker into the existing review workflow.
 
 ## R07 closeout · 25 November 2026
 

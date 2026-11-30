@@ -61,7 +61,8 @@ test('Request reporting and review access through Access and Relief Operations',
   const operations = await isolatedDatabase(t, process.env.DATABASE_URL,
     'operations/001-resident-requests.sql', 'operations/002-request-review.sql',
     'operations/003-stock-lots.sql', 'operations/004-assignments.sql', 'operations/005-stock-adjustments.sql',
-    'operations/006-stock-matching.sql', 'operations/007-delivery-records.sql', 'operations/008-assignment-audit.sql');
+    'operations/006-stock-matching.sql', 'operations/007-delivery-records.sql', 'operations/008-assignment-audit.sql',
+    'operations/009-duplicate-candidates.sql');
   const access = await isolatedDatabase(t, process.env.ACCESS_DATABASE_URL, 'access/001-resident-membership.sql');
   const event = randomUUID();
   const anotherEvent = randomUUID();
@@ -212,6 +213,74 @@ test('Request reporting and review access through Access and Relief Operations',
       location: validReport.location,
       activity: [],
     });
+  });
+
+  await t.test('duplicate candidates require current coordinator access and return a bounded event snapshot', async () => {
+    const duplicateEvent = randomUUID();
+    const foreignEvent = randomUUID();
+    const category = 'duplicate-fixture-water';
+    const otherCategory = 'duplicate-fixture-food';
+    const createdAt = '2026-11-30T09:00:00.000Z';
+    const description = 'Water for a synthetic household at a shared shelter';
+    await operations.db.query('INSERT INTO relief_event (id) VALUES ($1), ($2)', [duplicateEvent, foreignEvent]);
+    await operations.db.query("INSERT INTO category (code, unit) VALUES ($1, 'cases'), ($2, 'boxes')",
+      [category, otherCategory]);
+    await access.db.query(`INSERT INTO event_member (event_id, user_id, role)
+      VALUES ($1, $2, 'coordinator'), ($1, $3, 'resident')`, [duplicateEvent, coordinator, owner]);
+
+    async function seed({ eventId = duplicateEvent, code = category, longitude = 79.86,
+      time = createdAt, state = 'submitted' } = {}) {
+      const { rows } = await operations.db.query(
+        `INSERT INTO assistance_request
+          (event_id, resident_id, category_code, requested_quantity, description, location, created_at, review_state)
+         VALUES ($1, $2, $3, 8, $4, ST_SetSRID(ST_MakePoint($5, 6.93), 4326)::geography, $6, $7)
+         RETURNING id`, [eventId, owner, code, description, longitude, time, state],
+      );
+      return rows[0].id;
+    }
+
+    const source = await seed();
+    // The other-event row must be recent and nearby, and each excluded row tests one filter.
+    await seed({ eventId: foreignEvent });
+    await seed({ code: otherCategory });
+    await seed({ longitude: 79.89 });
+    await seed({ time: '2026-11-27T08:59:59.999Z' });
+    await seed({ time: '2026-12-03T09:00:00.001Z' });
+    await seed({ state: 'rejected' });
+    const args = { requestId: source, action: 'duplicate-candidates' };
+    const candidates = () => send(duplicateEvent, coordinatorToken, args);
+    assert.equal((await send(duplicateEvent, undefined, args)).status, 401);
+    assert.equal((await send(duplicateEvent, ownerToken, args)).status, 403);
+    assert.equal((await send(anotherEvent, coordinatorToken, args)).status, 404);
+    assert.deepEqual(await (await candidates()).json(), { requestVersion: 1, candidates: [] });
+
+    const later = await seed({ time: '2026-12-03T09:00:00.000Z' });
+    const earlier = await seed({ time: '2026-11-27T09:00:00.000Z' });
+    const nearestInTime = await seed({ time: '2026-11-30T08:00:00.000Z', state: 'needs_clarification' });
+    const nearby = await seed({ longitude: 79.865 });
+    const response = await candidates();
+    assert.equal(response.status, 200, await response.clone().text());
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    const snapshot = await response.json();
+    assert.equal(snapshot.requestVersion, 1);
+    assert.deepEqual(snapshot.candidates.map(({ id }) => id), [nearestInTime, ...[earlier, later].sort(), nearby]);
+    assert.deepEqual(snapshot.candidates[0], {
+      id: nearestInTime, description, quantity: 8, reviewState: 'needs_clarification',
+      createdAt: '2026-11-30T08:00:00.000Z', distanceMetres: 0,
+    });
+    assert.ok(snapshot.candidates.at(-1).distanceMetres > 500);
+
+    await Promise.all(Array.from({ length: 31 }, () => seed({ longitude: 79.88 })));
+    const capped = await (await candidates()).json();
+    assert.equal(capped.candidates.length, 30);
+    assert.deepEqual(capped.candidates.slice(0, 4), snapshot.candidates);
+    assert.equal((await operations.db.query('SELECT 1 FROM request_activity WHERE event_id = $1', [duplicateEvent])).rowCount, 0);
+    await operations.db.query('UPDATE relief_event SET active = false WHERE id = $1', [duplicateEvent]);
+    assert.equal((await candidates()).status, 404);
+    await operations.db.query('UPDATE relief_event SET active = true WHERE id = $1', [duplicateEvent]);
+    await access.db.query("UPDATE event_member SET role = 'volunteer' WHERE event_id = $1 AND user_id = $2",
+      [duplicateEvent, coordinator]);
+    assert.equal((await candidates()).status, 403);
   });
 
   await t.test('request list returns only summaries for the authenticated resident and event', async () => {
@@ -1061,5 +1130,7 @@ test('Request reporting and review access through Access and Relief Operations',
     const response = await send(event, ownerToken, { requestId: report.id });
     assert.equal(response.status, 503);
     assert.equal((await response.json()).code, 'service_unavailable');
+    const candidates = await send(event, coordinatorToken, { requestId: report.id, action: 'duplicate-candidates' });
+    assert.equal(candidates.status, 503);
   });
 });
