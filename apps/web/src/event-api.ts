@@ -21,7 +21,8 @@ export async function fetchEvent(
   headers.set('Authorization', `Bearer ${token}`);
   headers.set('Accept', 'application/json');
   try {
-    return await fetch(`/v1/events/${encodeURIComponent(eventId)}${path}`, {
+    const apiOrigin = import.meta.env.VITE_OPERATIONS_URL || '';
+    return await fetch(`${apiOrigin}/v1/events/${encodeURIComponent(eventId)}${path}`, {
       ...options,
       headers,
       cache: 'no-store',
