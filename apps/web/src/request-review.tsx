@@ -23,6 +23,7 @@ interface ReviewFormProps {
   eventId: string;
   detail: RequestDetail;
   action: ReviewAction;
+  suggestedRelatedId?: string;
   getToken: GetToken;
   onSaved: (message: string) => void;
   onRefresh: () => void;
@@ -49,7 +50,7 @@ function reviewPayload(action: ReviewAction, version: number, form: HTMLFormElem
 const messageLabels = { clarify: 'Question for the resident', reply: 'Your reply', reject: 'Reason for the resident',
   verify: 'Coordinator rationale' };
 
-export function RequestReviewForm({ eventId, detail, action, getToken, onSaved, onRefresh }: ReviewFormProps) {
+export function RequestReviewForm({ eventId, detail, action, suggestedRelatedId, getToken, onSaved, onRefresh }: ReviewFormProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<{ message: string; conflict: boolean }>();
   const active = useRef<AbortController | null>(null);
@@ -125,7 +126,8 @@ export function RequestReviewForm({ eventId, detail, action, getToken, onSaved, 
         {(action === 'link' || action === 'reject') && (
           <label className="request-field">
             {action === 'link' ? 'Related request ID' : 'Duplicate of request ID (optional)'}
-            <input name="related" maxLength={36} required={action === 'link'} />
+            <input name="related" maxLength={36} required={action === 'link'}
+              defaultValue={action === 'link' ? suggestedRelatedId : undefined} />
           </label>
         )}
         <button type="submit">{pending ? 'Saving…' : actionLabels[action]}</button>

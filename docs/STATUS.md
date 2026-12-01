@@ -1,7 +1,7 @@
 # Rebuild status
 
 - Updated 30 November 2026, Asia/Colombo
-- M3 acceptance demonstrated locally. R09 kickoff brought forward from M4.
+- M3 acceptance demonstrated locally. R09 acceptance demonstrated locally ahead of M4.
 - R00 — DONE
 - R01 — DONE
 - R02a — DONE
@@ -12,14 +12,22 @@
 - R06 — DONE
 - R07 — DONE
 - R08 — DONE
-- R09 — IN_PROGRESS
-- Branch `feat/requests/r09-duplicate-candidates`
+- R09 — DONE
+- Branch `feat/requests/r09-duplicate-suggestions`
 
 ## Progress
 
 The [product contract](PRODUCT-CONTRACT.md) and [data and API contract](DATA-API-CONTRACT.md) are merged into `main`. R02a adds a NestJS API and React/Vite app in an npm workspace pinned to Node.js 24.18.1. The [README](../README.md) covers local setup and checks. GitHub Actions builds both apps and runs the smoke tests against the same Compose service used locally.
 
 Naveen chose a microservices backend. The [service boundaries and delivery sequence](ARCHITECTURE.md) are merged into `main`. The existing API is the starting point for Relief Operations.
+
+## R09 duplicate-report suggestions · 1 December 2026 session
+
+- Brought the 1 December session forward to 30 November. Branched from `origin/main` at `469bc5c` after the candidate endpoint and frozen fixture merged in [PR #18](https://github.com/imnot-naveen/rebuild/pull/18). At Naveen's request, the assistant completed threshold calibration, the browser worker and the review workflow.
+- The coordinator can check nearby reports from the current event, compare descriptions and use a suggestion to fill the existing link form. The browser scores text locally. Operations authorizes and audits the explicit link submission. The review form remains available during scoring and after model failure. The resident app shell fetches the worker only when the coordinator requests scoring.
+- Locked token-set Jaccard at 0.10 and MiniLM cosine at 0.35 using the calibration split. On 32 held-out pairs, retrieval found 11 of 12 confirmed repeats. Jaccard achieved 45.8% precision and 91.7% recall. MiniLM achieved 43.5% precision and 83.3% recall. The [evaluation results](../evaluation/duplicates/README.md) record error examples and the 30-candidate desktop browser benchmark. The synthetic results support a human-reviewed demo. Choosing a method for live use remains an organizer decision with representative data.
+- Both workspace builds passed. Migrations ran twice against disposable PostgreSQL 17.6 with PostGIS 3.7.0, and all 30 API checks passed using the committed versions of the two locally edited tests. Headless Chrome at 390 px used synthetic sign-in with real Access, Operations and PostGIS. The walkthrough found a paraphrase, checked that choosing a result created no audit entry, submitted a link that did create an audit entry, exercised an empty search, and sent a manual clarification with the model download blocked. The resident screen showed no suggestions action.
+- Hosted Auth0, physical phones and slow-network measurements remain open. Focused time was not measured.
 
 ## R09 duplicate-report candidates · 30 November 2026
 
@@ -54,7 +62,7 @@ The assistant implemented and verified the routine R02a scaffolding. The R02a al
 
 ## Next action
 
-Naveen's R09 exercise is to compare token overlap with cosine similarity on the calibration split and choose a threshold for each. Start with `maple-culvert-2` and `maple-culvert-5`. Explain why a paraphrase of the same need should surface and why identical wording from a second household requires independent confirmation. Lock the thresholds before scoring the held-out split, then wire the browser worker into the existing review workflow.
+Review the R09 pull request and merge it after its checks pass. The next build task is R10, the CI/CD and public synthetic preview. Start with a repeatable browser acceptance run and confirm the hosting account and quota assumptions before configuring releases.
 
 ## R07 closeout · 25 November 2026
 

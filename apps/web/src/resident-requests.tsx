@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AssignmentForm } from './assignment-form';
+import { DuplicateSuggestions } from './duplicate-suggestions';
 import { readRequest } from './resident-api';
 import type { GetToken, RequestDetail, RequestPage, RequestSummary, ReviewAction, ReviewRole } from './resident-api';
 import { actionLabels, RequestReviewForm } from './request-review';
@@ -38,8 +39,10 @@ function RequestDetails({ eventId, getToken, requestId, role, stockRevision = 0,
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [selectedAction, setSelectedAction] = useState<ReviewAction>();
+  const [suggestion, setSuggestion] = useState<{ id: string; version: number }>();
   const [status, setStatus] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     heading.current?.focus();
@@ -61,6 +64,7 @@ function RequestDetails({ eventId, getToken, requestId, role, stockRevision = 0,
   function refresh() {
     setError('');
     setDetail(undefined);
+    setSuggestion(undefined);
     setAttempt((value) => value + 1);
   }
 
@@ -68,6 +72,7 @@ function RequestDetails({ eventId, getToken, requestId, role, stockRevision = 0,
     ? detail?.reviewState === 'submitted' ? ['clarify', 'verify', 'reject', 'link'] : ['link']
     : detail?.reviewState === 'needs_clarification' ? ['reply'] : [];
   const action = selectedAction && actions.includes(selectedAction) ? selectedAction : actions[0];
+  const relatedId = action === 'link' && suggestion?.version === detail?.version ? suggestion?.id : undefined;
 
   return (
     <section className="request-details" id="request-details" aria-labelledby="details-heading">
@@ -130,19 +135,31 @@ function RequestDetails({ eventId, getToken, requestId, role, stockRevision = 0,
               </ol>
             </>
           )}
+          {role === 'coordinator' && (
+            <DuplicateSuggestions key={detail.version} eventId={eventId} getToken={getToken} detail={detail}
+              reviewLabels={reviewLabels} formatDate={requestDate.format} onRefresh={() => { refresh(); onUpdated(); }}
+              onChoose={(id) => {
+                setSuggestion({ id, version: detail.version });
+                setSelectedAction('link');
+                reviewHeading.current?.focus();
+              }} />
+          )}
           {action && (
             <>
-              <h3>{role === 'coordinator' ? 'Review request' : 'Reply to clarification'}</h3>
+              <h3 tabIndex={-1} ref={reviewHeading}>{role === 'coordinator' ? 'Review request' : 'Reply to clarification'}</h3>
               {actions.length > 1 && (
                 <label className="request-field">
                   Review action
-                  <select value={action} onChange={(event) => setSelectedAction(event.target.value as ReviewAction)}>
+                  <select value={action} onChange={(event) => {
+                    setSuggestion(undefined);
+                    setSelectedAction(event.target.value as ReviewAction);
+                  }}>
                     {actions.map((choice) => <option key={choice} value={choice}>{actionLabels[choice]}</option>)}
                   </select>
                 </label>
               )}
-              <RequestReviewForm key={`${detail.version}:${action}`} eventId={eventId} detail={detail} action={action}
-                getToken={getToken} onRefresh={() => { refresh(); onUpdated(); }} onSaved={(message) => {
+              <RequestReviewForm key={`${detail.version}:${action}:${relatedId ?? ''}`} eventId={eventId} detail={detail} action={action}
+                suggestedRelatedId={relatedId} getToken={getToken} onRefresh={() => { refresh(); onUpdated(); }} onSaved={(message) => {
                   setStatus(message);
                   refresh();
                   onUpdated();

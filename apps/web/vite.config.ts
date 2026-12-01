@@ -22,6 +22,8 @@ export default defineConfig({
           }
           for (const name of Object.keys(bundle).sort()) {
             if (!/\.(html|js|css)$/.test(name)) continue;
+            // Coordinator workers load on demand so the resident shell stays small.
+            if (/\.worker-[\w-]+\.js$/.test(name)) continue;
             const output = bundle[name];
             files.push(name);
             version.update(name).update(output.type === 'chunk' ? output.code : output.source);
