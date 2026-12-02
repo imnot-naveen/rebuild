@@ -1,6 +1,6 @@
 # Rebuild status
 
-- Updated 1 December 2026, Asia/Colombo
+- Updated 2 December 2026, Asia/Colombo
 - M3 acceptance demonstrated locally. R09 acceptance demonstrated locally ahead of M4.
 - R00 — DONE
 - R01 — DONE
@@ -13,14 +13,25 @@
 - R07 — DONE
 - R08 — DONE
 - R09 — DONE
-- R10 — IN PROGRESS. Local CI/CD and preview verification passed. Hosted setup is pending.
-- Branch `feat/deploy/r10-public-preview`
+- R10 — IN PROGRESS. Main CI and image publication passed. The GitHub environment is ready for provider settings. Provider sign-in is pending.
+- Branch `docs/deploy/r10-preview-status`
 
 ## Progress
 
 The [product contract](PRODUCT-CONTRACT.md) and [data and API contract](DATA-API-CONTRACT.md) are merged into `main`. R02a adds a NestJS API and React/Vite app in an npm workspace pinned to Node.js 24.18.1. The [README](../README.md) covers local setup and checks. GitHub Actions builds both apps and runs the smoke tests against the same Compose service used locally.
 
 Naveen chose a microservices backend. The [service boundaries and delivery sequence](ARCHITECTURE.md) are merged into `main`. The existing API is the starting point for Relief Operations.
+
+### R10 post-merge CI · 2 December 2026
+
+- After [PR #20](https://github.com/imnot-naveen/rebuild/pull/20) merged at `bb1787a`, the `verify` job passed. The first publish attempt authenticated and uploaded the image layers before GHCR returned `denied`. The assistant reran the failed job. It loaded the same tested artifact and published `ghcr.io/imnot-naveen/rebuild/preview@sha256:94ba414b9b67c1fa743fff4bcf4fa4e4b329dcc5e09fe3191ef31b9f9ad29fd5`. CI finished successfully on attempt 2. The registry did not report a more specific cause for the initial rejection. Preview deployment was skipped because `PREVIEW_ENABLED` is unset. [GitHub Actions run](https://github.com/imnot-naveen/rebuild/actions/runs/46822544617/attempts/2)
+
+### R10 hosted setup · 2 December 2026
+
+- Confirmed that GitHub `main` is at `bb1787a5ecd30d988e2d3eed0b4c0e4718eb7ad0`, CI's verify and publish jobs succeeded and deploy was skipped. The publish log confirms the digest above. The digest and commit tag both returned HTTP 404 to anonymous GHCR pulls. Configure a Render registry credential with GitHub Packages read access to pull the published image. [Publish job](https://github.com/imnot-naveen/rebuild/actions/runs/46822544617/job/143262145433)
+- Created the GitHub `preview` environment, verified its `main`-only deployment branch rule, and set `PREVIEW_EVENT_ID` to `cf4b6fa2-357d-4f2c-ad46-d29f87fbfbc1`. `PREVIEW_ENABLED` is still unset. GitHub lists zero deployments to `preview`. [Environment settings](https://github.com/imnot-naveen/rebuild/settings/environments)
+- Added the [preview seed command](../db/seed-preview.cjs). On disposable PostgreSQL/PostGIS databases it applied the migrations, seeded one active event and three role memberships, and preserved the volunteer ID on a repeat run. A conflicting role aborted the Access transaction. Hosted seeding requires the Neon connections and exact synthetic Auth0 subjects.
+- Neon, Cloudflare, Render and Auth0 each opened their sign-in screen. Account quotas, Render billing settings and provider resources remain unverified. The hosted URL, readiness, version, role journey and cold start are pending. Both provider rollback procedures require a previous successful deploy. The first successful matched release will establish that baseline. [Render rollbacks](https://render.com/docs/rollbacks) · [Pages rollbacks](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 ## R10 CI/CD and synthetic preview · 2 December 2026 session
 
@@ -71,7 +82,7 @@ The assistant implemented and verified the routine R02a scaffolding. The R02a al
 
 ## Next action
 
-Review the R10 pull request and merge it after its checks pass. Follow the [preview runbook](PREVIEW.md) to configure the GitHub environment and provider resources, seed the synthetic accounts and event, then run the release and hosted acceptance. Keep R10 open until the hosted gate is demonstrated or the provider blocker is resolved.
+Naveen signs in to Neon, Cloudflare, Render and the Auth0 tenant. Provision the preview resources on the planned free tiers, add the remaining GitHub variables and secrets, and use the published digest to bootstrap Render. Run the release, seed the synthetic event and verify the hosted journey and rollback baseline using the [preview runbook](PREVIEW.md).
 
 ## R07 closeout · 25 November 2026
 
