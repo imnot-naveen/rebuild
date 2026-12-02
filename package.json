@@ -1,9 +1,16 @@
 {
   "name": "rebuild",
   "private": true,
-  "workspaces": ["apps/api", "apps/web"],
-  "engines": { "node": "24.x" },
-  "allowScripts": { "onnxruntime-node": false },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "allowScripts": {
+    "onnxruntime-node": false
+  },
   "scripts": {
     "dev:api": "npm run dev --workspace @rebuild/api",
     "dev:access": "npm run dev:access --workspace @rebuild/api",
@@ -11,6 +18,10 @@
     "db:migrate": "node --env-file-if-exists=.env db/migrate.cjs",
     "dev:web": "npm run dev --workspace @rebuild/web",
     "build": "npm run build --workspaces",
-    "test": "npm test --workspace @rebuild/api"
+    "test": "npm test --workspace @rebuild/api",
+    "test:e2e": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
   }
 }

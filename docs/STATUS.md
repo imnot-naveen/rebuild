@@ -1,6 +1,6 @@
 # Rebuild status
 
-- Updated 30 November 2026, Asia/Colombo
+- Updated 1 December 2026, Asia/Colombo
 - M3 acceptance demonstrated locally. R09 acceptance demonstrated locally ahead of M4.
 - R00 — DONE
 - R01 — DONE
@@ -13,13 +13,22 @@
 - R07 — DONE
 - R08 — DONE
 - R09 — DONE
-- Branch `feat/requests/r09-duplicate-suggestions`
+- R10 — IN PROGRESS. Local CI/CD and preview verification passed. Hosted setup is pending.
+- Branch `feat/deploy/r10-public-preview`
 
 ## Progress
 
 The [product contract](PRODUCT-CONTRACT.md) and [data and API contract](DATA-API-CONTRACT.md) are merged into `main`. R02a adds a NestJS API and React/Vite app in an npm workspace pinned to Node.js 24.18.1. The [README](../README.md) covers local setup and checks. GitHub Actions builds both apps and runs the smoke tests against the same Compose service used locally.
 
 Naveen chose a microservices backend. The [service boundaries and delivery sequence](ARCHITECTURE.md) are merged into `main`. The existing API is the starting point for Relief Operations.
+
+## R10 CI/CD and synthetic preview · 2 December 2026 session
+
+- At Naveen's request, brought the 2 December session forward to 1 December. Started at `3616a90` on `origin/main` after [PR #19](https://github.com/imnot-naveen/rebuild/pull/19) merged. The assistant implemented the Playwright journey, preview packaging, migration tracking, CI and release workflow. Focused time was not measured.
+- Both workspace builds and all 30 API checks passed using the committed copies of the two locally edited API tests. PostgreSQL 17.6 with PostGIS 3.7.0 applied all nine Operations migrations and the Access migration and accepted a repeat run. Two concurrent runs upgraded a database created by the old runner. `actionlint` passed, and a simulated Render response confirmed that the deploy command exits unsuccessfully on a failed rollout.
+- Playwright at 390 px used synthetic Auth0 identities against a built PWA and real Operations, Access, Matching and PostGIS. It recovered an offline draft after reload and sign-in, retried a response dropped after commit, verified one persisted report, checked resident isolation, used ranked stock, delivered five of eight cases, cancelled and reallocated the remaining three and confirmed fulfilment as the resident.
+- Docker built and ran the Linux preview image with Compose databases. The release smoke verified `/ready` at the expected version, the Pages-origin CORS preflight, a denied unauthenticated request and the absence of public routes to Access and Matching. The preview container used about 146 MiB in one local sample. The largest generated Pages asset was about 20.6 MiB, below the 25 MiB limit. These measurements are local.
+- The [preview runbook](PREVIEW.md) documents account setup, image publication, deployment verification and rollback. GitHub has no `preview` environment or `PREVIEW_ENABLED` variable. Render, Cloudflare Pages and Neon resources and hosted Auth0 settings still need to be confirmed or provisioned for the synthetic demo. The hosted workflow, cold start and rollback remain unverified.
 
 ## R09 duplicate-report suggestions · 1 December 2026 session
 
@@ -62,7 +71,7 @@ The assistant implemented and verified the routine R02a scaffolding. The R02a al
 
 ## Next action
 
-Review the R09 pull request and merge it after its checks pass. The next build task is R10, the CI/CD and public synthetic preview. Start with a repeatable browser acceptance run and confirm the hosting account and quota assumptions before configuring releases.
+Review the R10 pull request and merge it after its checks pass. Follow the [preview runbook](PREVIEW.md) to configure the GitHub environment and provider resources, seed the synthetic accounts and event, then run the release and hosted acceptance. Keep R10 open until the hosted gate is demonstrated or the provider blocker is resolved.
 
 ## R07 closeout · 25 November 2026
 

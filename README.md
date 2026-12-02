@@ -64,7 +64,7 @@ Start Access, Operations and Vite, then sign in as that resident. Use **Request 
 
 Seed a second Auth0 identity and give it a `coordinator` membership for the same event. Sign in as that coordinator and open the report in **Coordinator queue**. Ask for clarification, sign back in as the resident and reply, then verify the request as the coordinator with a confirmed quantity, urgency and synthetic source reference. The resident sees the resulting status and activity. The confirmation source and rationale are visible to coordinators. If a review conflicts with a newer version, refresh the request details and review the current state before submitting again.
 
-Vite proxies `/v1` to Operations at `http://127.0.0.1:3000` during development. A deployed frontend needs a same-origin route for `/v1` through the gateway.
+Vite proxies `/v1` to Operations at `http://127.0.0.1:3000` during development. The [public preview](docs/PREVIEW.md) sets `VITE_OPERATIONS_URL` to the Render origin and configures Operations to accept browser requests from the Pages origin.
 
 ### Try the offline app
 
@@ -76,6 +76,12 @@ npm exec --workspace @rebuild/web -- vite preview --port 5173 --strictPort
 ```
 
 Open the app online first. Sign in as a resident, go offline, enter a report and choose **Save draft**. When connected, sign back in to the same account if prompted and choose **Submit request**. Rebuild keeps one draft per account and event in this browser. **Discard draft** clears it from this device. Return online and close all open Rebuild tabs or app windows to let an updated app shell take over.
+
+### Run the browser acceptance journey
+
+Use disposable local databases. Run `docker compose up -d --wait`, `npm run build`, `npx playwright install chromium` and `npm run test:e2e` from the repository root. On a Linux runner without browser dependencies, install Chromium with `npx playwright install --with-deps chromium`.
+
+Playwright serves the production PWA build on loopback port 4173. It creates temporary schemas in the two test databases, runs the real backend services and simulates Auth0 with signed synthetic identities. The test saves and reloads an offline draft, drops a successful submission response, verifies the report, uses ranked stock, cancels a partial delivery, reallocates the remaining stock and verifies fulfilment in the resident view.
 
 ## Check Auth0 token validation
 
