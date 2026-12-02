@@ -1,6 +1,6 @@
 # Rebuild status
 
-- Updated 1 December 2026, Asia/Colombo
+- Updated 2 December 2026, Asia/Colombo
 - M3 acceptance demonstrated locally. R09 acceptance demonstrated locally ahead of M4.
 - R00 — DONE
 - R01 — DONE
@@ -13,14 +13,28 @@
 - R07 — DONE
 - R08 — DONE
 - R09 — DONE
-- R10 — IN PROGRESS. Local CI/CD and preview verification passed. Hosted setup is pending.
-- Branch `feat/deploy/r10-public-preview`
+- R10 — IN PROGRESS. Neon, Auth0 and Cloudflare are configured. Render requires card verification before creating the free API service.
+- Branch `docs/deploy/r10-preview-status`
 
 ## Progress
 
 The [product contract](PRODUCT-CONTRACT.md) and [data and API contract](DATA-API-CONTRACT.md) are merged into `main`. R02a adds a NestJS API and React/Vite app in an npm workspace pinned to Node.js 24.18.1. The [README](../README.md) covers local setup and checks. GitHub Actions builds both apps and runs the smoke tests against the same Compose service used locally.
 
 Naveen chose a microservices backend. The [service boundaries and delivery sequence](ARCHITECTURE.md) are merged into `main`. The existing API is the starting point for Relief Operations.
+
+### R10 post-merge CI · 2 December 2026
+
+- After [PR #20](https://github.com/imnot-naveen/rebuild/pull/20) merged at `bb1787a`, the `verify` job passed. The first publish attempt authenticated and uploaded the image layers before GHCR returned `denied`. The assistant reran the failed job. It loaded the same tested artifact and published `ghcr.io/imnot-naveen/rebuild/preview@sha256:94ba414b9b67c1fa743fff4bcf4fa4e4b329dcc5e09fe3191ef31b9f9ad29fd5`. CI finished successfully on attempt 2. The registry did not report a more specific cause for the initial rejection. Preview deployment was skipped because `PREVIEW_ENABLED` is unset. [GitHub Actions run](https://github.com/imnot-naveen/rebuild/actions/runs/46822544617/attempts/2)
+
+### R10 hosted setup · 2 December 2026
+
+- Confirmed that GitHub `main` is at `bb1787a5ecd30d988e2d3eed0b4c0e4718eb7ad0`, CI's verify and publish jobs succeeded and deploy was skipped. The publish log confirms the digest above. The digest and commit tag both returned HTTP 404 to anonymous GHCR pulls. Configure a Render registry credential with GitHub Packages read access to pull the published image. [Publish job](https://github.com/imnot-naveen/rebuild/actions/runs/46822544617/job/143262145433)
+- Created the GitHub `preview` environment, verified its `main`-only deployment branch rule, and set `PREVIEW_EVENT_ID` to `cf4b6fa2-357d-4f2c-ad46-d29f87fbfbc1`. `PREVIEW_ENABLED` is still unset. GitHub lists zero deployments to `preview`. [Environment settings](https://github.com/imnot-naveen/rebuild/settings/environments)
+- Added the [preview seed command](../db/seed-preview.cjs). On disposable PostgreSQL/PostGIS databases it applied the migrations, seeded one active event and three role memberships, and preserved the volunteer ID on a repeat run. A conflicting role aborted the Access transaction. Hosted seeding requires the Neon connections and exact synthetic Auth0 subjects.
+- After Naveen signed in, the assistant created the Neon PostgreSQL 17 project in Virginia with `rebuild_operations` and `rebuild_access`. Verified PostGIS 3.5 in Operations and separate direct TLS migration and runtime logins for both databases. The runtime Access role has read privileges for upcoming migrations. The hosted workflow still needs to apply the migrations and seed the event.
+- Created the Cloudflare Direct Upload project `rebuild-synthetic-preview` with production branch `main`. Cloudflare assigned `https://rebuild-synthetic-preview.pages.dev`. It has no production deployment yet. Created the Rebuild Preview SPA and RS256 API in Auth0, saved the Pages callback, logout and web origin settings, and verified that only the `rebuild-preview-users` database connection is enabled for the preview SPA. Public signup is disabled. The three synthetic account passwords and subjects are pending.
+- With Naveen's approval, stored both Neon migration credentials, a 90-day Cloudflare Pages edit token, and a Render Deploys-only workspace key as secrets in the GitHub `preview` environment. Verified the four secret names and the Auth0 and Pages variables. Added a 30-day GitHub Packages read credential in Render. The image form connected to the published digest with its credential picker disabled. Service creation stopped before an API URL or service ID was issued, so the Render variables and `PREVIEW_ENABLED` are still unset.
+- Render showed Hobby, zero of 750 Free instance hours used and no card on file. Submitting the Virginia $0 Free service with `/health` and the runtime settings opened **Add Card**. Render states this verifies the card with a temporary US$1 authorization. Naveen needs to decide whether to complete that step. Hosted readiness, revision, the role journey, cold start and rollback remain pending. The first matched release will establish the rollback baseline. [Render Free](https://render.com/docs/free) · [Render rollbacks](https://render.com/docs/rollbacks) · [Pages rollbacks](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 ## R10 CI/CD and synthetic preview · 2 December 2026 session
 
@@ -71,7 +85,7 @@ The assistant implemented and verified the routine R02a scaffolding. The R02a al
 
 ## Next action
 
-Review the R10 pull request and merge it after its checks pass. Follow the [preview runbook](PREVIEW.md) to configure the GitHub environment and provider resources, seed the synthetic accounts and event, then run the release and hosted acceptance. Keep R10 open until the hosted gate is demonstrated or the provider blocker is resolved.
+If Naveen chooses to verify a card, finish creating the Render Free service and confirm it can pull the published digest. Set `PREVIEW_RENDER_SERVICE_ID` and `PREVIEW_OPERATIONS_URL`, then enable and run the release. Create the three synthetic accounts in `rebuild-preview-users`, seed their subjects, and run the hosted acceptance and cold-start checks in the [preview runbook](PREVIEW.md).
 
 ## R07 closeout · 25 November 2026
 
