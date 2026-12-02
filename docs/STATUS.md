@@ -13,8 +13,8 @@
 - R07 — DONE
 - R08 — DONE
 - R09 — DONE
-- R10 — IN PROGRESS. Neon, Auth0 and Cloudflare are configured. Render requires card verification before creating the free API service.
-- Branch `docs/deploy/r10-preview-status`
+- R10 — PAUSED. Neon, Auth0 and Cloudflare are configured. Render deployment is paused because the workspace can bill bandwidth overages.
+- Branch `docs/deploy/r10-zero-charge-status`
 
 ## Progress
 
@@ -35,6 +35,7 @@ Naveen chose a microservices backend. The [service boundaries and delivery seque
 - Created the Cloudflare Direct Upload project `rebuild-synthetic-preview` with production branch `main`. Cloudflare assigned `https://rebuild-synthetic-preview.pages.dev`. It has no production deployment yet. Created the Rebuild Preview SPA and RS256 API in Auth0, saved the Pages callback, logout and web origin settings, and verified that only the `rebuild-preview-users` database connection is enabled for the preview SPA. Public signup is disabled. The three synthetic account passwords and subjects are pending.
 - With Naveen's approval, stored both Neon migration credentials, a 90-day Cloudflare Pages edit token, and a Render Deploys-only workspace key as secrets in the GitHub `preview` environment. Verified the four secret names and the Auth0 and Pages variables. Added a 30-day GitHub Packages read credential in Render. The image form connected to the published digest with its credential picker disabled. Service creation stopped before an API URL or service ID was issued, so the Render variables and `PREVIEW_ENABLED` are still unset.
 - Render showed Hobby, zero of 750 Free instance hours used and no card on file. Submitting the Virginia $0 Free service with `/health` and the runtime settings opened **Add Card**. Render states this verifies the card with a temporary US$1 authorization. Naveen needs to decide whether to complete that step. Hosted readiness, revision, the role journey, cold start and rollback remain pending. The first matched release will establish the rollback baseline. [Render Free](https://render.com/docs/free) · [Render rollbacks](https://render.com/docs/rollbacks) · [Pages rollbacks](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+- After [PR #21](https://github.com/imnot-naveen/rebuild/pull/21) merged, Naveen added a Render card and clarified that the card can stay on file and any deployment must avoid usage charges. Verified the Hobby workspace has the card on file, zero services and no pending charges. The existing $0 build pipeline spend limit covers build minutes. Render can bill outbound bandwidth beyond its Free allowance while a card is on file, so the API service was never created and preview deployment remains disabled. [Render outbound bandwidth](https://render.com/docs/outbound-bandwidth) · [Render pipeline limits](https://render.com/docs/build-pipeline)
 
 ## R10 CI/CD and synthetic preview · 2 December 2026 session
 
@@ -85,7 +86,7 @@ The assistant implemented and verified the routine R02a scaffolding. The R02a al
 
 ## Next action
 
-If Naveen chooses to verify a card, finish creating the Render Free service and confirm it can pull the published digest. Set `PREVIEW_RENDER_SERVICE_ID` and `PREVIEW_OPERATIONS_URL`, then enable and run the release. Create the three synthetic accounts in `rebuild-preview-users`, seed their subjects, and run the hosted acceptance and cold-start checks in the [preview runbook](PREVIEW.md).
+Keep preview deployment disabled until an API hosting setup can enforce zero charges. Once that setup is agreed, deploy a tested image, create the three synthetic accounts in `rebuild-preview-users`, seed their subjects, and run the hosted acceptance and cold-start checks in the [preview runbook](PREVIEW.md).
 
 ## R07 closeout · 25 November 2026
 
