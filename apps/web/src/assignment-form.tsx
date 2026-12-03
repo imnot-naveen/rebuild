@@ -44,6 +44,11 @@ export function AssignmentForm({ access, request, stockRevision, onSaved, onRefr
     return () => controller.abort();
   }, [eventId, getToken, request.id, request.version, stockRevision, attempt]);
 
+  function refreshStock() {
+    lots.refresh();
+    setAttempt((value) => value + 1);
+  }
+
   function reserve(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -132,7 +137,7 @@ export function AssignmentForm({ access, request, stockRevision, onSaved, onRefr
       {error && <p role="alert">{error.message}</p>}
       {error?.code === 'STALE_VERSION' && <button type="button" onClick={onRefresh}>Reload request</button>}
       {error?.code === 'INSUFFICIENT_STOCK' && (
-        <button type="button" disabled={lots.loading || submitting} onClick={lots.refresh}>Refresh stock lots</button>
+        <button type="button" disabled={lots.loading || submitting} onClick={refreshStock}>Refresh stock lots</button>
       )}
       {lots.nextCursor && !lots.error && (
         <button type="button" disabled={lots.loading || submitting} onClick={lots.loadMore}>Load more stock lots</button>
