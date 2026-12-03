@@ -81,7 +81,7 @@ Open the app online first. Sign in as a resident, go offline, enter a report and
 
 Use disposable local databases. Run `docker compose up -d --wait`, `npm run build`, `npx playwright install chromium` and `npm run test:e2e` from the repository root. On a Linux runner without browser dependencies, install Chromium with `npx playwright install --with-deps chromium`.
 
-Playwright serves the production PWA build on loopback port 4173. It creates temporary schemas in the two test databases, runs the real backend services and simulates Auth0 with signed synthetic identities. The test saves and reloads an offline draft, drops a successful submission response, verifies the report, uses ranked stock, cancels a partial delivery, reallocates the remaining stock and verifies fulfilment in the resident view.
+Playwright serves the production PWA build on loopback port 4173. It creates temporary schemas in the two test databases, runs the real backend services and simulates Auth0 with signed synthetic identities. The fulfilment journey saves and reloads an offline draft, retries a lost submission response, verifies the report, exercises competing reservations, cancels a partial delivery, reallocates the remaining stock and checks the resident's final status. The review journey checks keyboard focus at 320 px, continues manually when duplicate suggestions are unavailable, refreshes a stale coordinator view and sends a resident reply.
 
 ## Check Auth0 token validation
 

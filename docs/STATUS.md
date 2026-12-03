@@ -1,6 +1,6 @@
 # Rebuild status
 
-- Updated 2 December 2026, Asia/Colombo
+- Updated 3 December 2026, Asia/Colombo
 - M3 acceptance demonstrated locally. R09 acceptance demonstrated locally ahead of M4.
 - R00 — DONE
 - R01 — DONE
@@ -14,13 +14,23 @@
 - R08 — DONE
 - R09 — DONE
 - R10 — PAUSED. Neon, Auth0 and Cloudflare are configured. Render deployment is paused because the workspace can bill bandwidth overages.
-- Branch `docs/deploy/r10-zero-charge-status`
+- R11 — IN PROGRESS. Local acceptance passed. The freeze review and recorded demo remain open.
+- Branch `test/release/r11-acceptance`
 
 ## Progress
 
 The [product contract](PRODUCT-CONTRACT.md) and [data and API contract](DATA-API-CONTRACT.md) are merged into `main`. R02a adds a NestJS API and React/Vite app in an npm workspace pinned to Node.js 24.18.1. The [README](../README.md) covers local setup and checks. GitHub Actions builds both apps and runs the smoke tests against the same Compose service used locally.
 
 Naveen chose a microservices backend. The [service boundaries and delivery sequence](ARCHITECTURE.md) are merged into `main`. The existing API is the starting point for Relief Operations.
+
+### R11 local acceptance · 3 December 2026
+
+- Started R11 early from `95aa039` after [PR #22](https://github.com/imnot-naveen/rebuild/pull/22) recorded the hosted preview pause. The assistant ran acceptance, added the browser cases and fixed stock refresh. Focused time was unmeasured.
+- Both workspace builds passed. A clean source snapshot installed from the lockfile and built using Node.js 24.18.1. Fresh Compose databases ran PostgreSQL 17.11 and PostGIS 3.7.0. All nine Operations migrations and the Access migration applied, a repeat migration succeeded, and all 30 committed API checks passed, including the versioned TypeScript matching fixture.
+- Playwright with local Chrome passed both journeys against the built PWA and real services with synthetic sign-in. At 390 px, a resident recovered an offline draft and retried a dropped success response with the same key. One report persisted. An unauthenticated request was denied and another resident saw an empty list. With two coordinator sessions competing for the same lot, the second reservation reported zero available and only one assignment persisted. **Refresh stock lots** now reloads the ranked suggestions as well as the lot list, clearing the old availability. The volunteer delivered five cases, the coordinator cancelled and reallocated the remaining three, and the resident saw eight of eight fulfilled.
+- At 320 px, keyboard navigation reached the report button, showed a visible focus outline and moved focus to the detail heading on Enter. Label-based controls worked through clarification and reply, and the tested resident and coordinator views fit without horizontal scrolling. A blocked duplicate-scoring worker left manual review available. A stale clarification returned a version conflict and refreshing showed the saved question. The history contained one question and one resident reply.
+- Sampled text colour pairs measured at least 6.69:1 and sampled control borders and focus outlines at least 4.26:1. The checks cover the exercised Chrome views and chosen stylesheet colours. Physical phone and screen-reader checks remain open. [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- Release assessment: the stale stock display was reproduced and fixed. The local checks found no remaining workflow blocker. The R10 hosting constraint still blocks the public preview and hosted Auth0 walkthrough. The R11 feature-freeze review and short recorded synthetic demo remain open.
 
 ### R10 post-merge CI · 2 December 2026
 
@@ -85,6 +95,8 @@ Naveen identified the need for mutually exclusive access to the shared stock lot
 The assistant implemented and verified the routine R02a scaffolding. The R02a allowance was one hour. For R02b, Naveen wrote and corrected the transaction test. The assistant explained client checkout, SQL parameter binding and the expected rows after rollback, then reviewed and ran the test.
 
 ## Next action
+
+Record the short synthetic demo from the accepted local build and review the open issues at the 18 December feature freeze. Retain the [TypeScript matching fixture](../apps/api/test/fixtures/ranking-distance-first-v1.json) for R12.
 
 Keep preview deployment disabled until an API hosting setup can enforce zero charges. Once that setup is agreed, deploy a tested image, create the three synthetic accounts in `rebuild-preview-users`, seed their subjects, and run the hosted acceptance and cold-start checks in the [preview runbook](PREVIEW.md).
 
