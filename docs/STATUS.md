@@ -1,5 +1,14 @@
 # Rebuild status
 
+## M4 local preview · 7 December 2026
+
+- **R09 is complete. R10 public deployment is paused.** Naveen chose to keep the preview local. GitHub showed zero preview deployments. CI on `main` at `95aa039` verified and published the image and skipped deployment. The recorded bandwidth billing constraint still applies. [CI run](https://github.com/imnot-naveen/rebuild/actions/runs/46832184567) · [Preview decision](PREVIEW.md)
+- The assistant extended the release smoke check to cover the browser preflights for resident submission (`POST`) and stock adjustment (`PATCH`), including JSON and idempotency headers. The local Linux preview image passed on fresh Compose databases. In separate failure cases, the check exited unsuccessfully when the server omitted `POST`, `PATCH` or `Idempotency-Key`.
+- Both workspace builds, all 30 committed API tests and the Chrome Playwright journey on the `main` baseline passed. The resident recovered a draft, submitted it and saw the fulfilled delivery. [PR #23](https://github.com/imnot-naveen/rebuild/pull/23) records the additional acceptance journey and the local demo recording. Focused time was unmeasured.
+- **Next action.** Review the local release checks and PR #23. Use the recorded walkthrough for the demo and confirm the feature freeze on 18 December. Hosted sign-in, cold start and rollback remain open until Naveen reopens public deployment.
+
+## Previous milestone snapshot
+
 - Updated 2 December 2026, Asia/Colombo
 - M3 acceptance demonstrated locally. R09 acceptance demonstrated locally ahead of M4.
 - R00 — DONE
