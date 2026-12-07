@@ -1,6 +1,8 @@
 # Synthetic public preview
 
-Cloudflare Pages serves the PWA. Render exposes Relief Operations and runs Access and Matching on loopback in the same Linux container. Neon hosts the Operations and Access databases with separate credentials. Auth0 issues tokens for invited synthetic accounts. The preview uses fictional reports, locations, confirmation references and stock.
+**7 December 2026 — local preview only.** Naveen chose to keep the demo local. The hosted setup below is on hold. Keep `PREVIEW_ENABLED` unset. Render can charge for excess outbound bandwidth on the current workspace with a card on file, even with a $0 build spend limit. [Render Free service limits](https://render.com/docs/free#monthly-usage-limits)
+
+The planned hosted preview uses Cloudflare Pages for the PWA, Render for the API, Neon for the separate Operations and Access databases, and Auth0 for invited synthetic accounts. In the Linux preview container, Relief Operations is public and Access and Matching listen on loopback. The demo uses fictional reports, locations, confirmation references and stock.
 
 ## Provider setup
 
