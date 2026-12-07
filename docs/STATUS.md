@@ -1,11 +1,18 @@
 # Rebuild status · 7 December 2026
 
+## December 8 local release review · completed on December 7
+
+- The assistant brought the December 8 session forward and synced [PR #23](https://github.com/imnot-naveen/rebuild/pull/23) with `main` at `d5ceeb6`, which includes the browser write-preflight checks from [PR #24](https://github.com/imnot-naveen/rebuild/pull/24). The review ran in an isolated checkout with the committed tests. Focused time was unmeasured.
+- On Node.js 24.18.1, both workspaces built from the lockfile and all 30 API checks passed, including the versioned TypeScript ranking fixture. Fresh PostgreSQL 17.11 and PostGIS 3.7.0 databases accepted both migration sets and a repeat run. The Linux preview image passed revision and readiness, GET, POST and PATCH preflights, unauthenticated access denial and private-route checks.
+- Both Playwright journeys passed in Chrome and Edge with synthetic sign-in against the local services. The tests cover offline draft replay, role isolation, stock contention and refresh, partial delivery and reallocation, keyboard focus at 320 px, and manual clarification when duplicate suggestions are unavailable. Chrome also played and sought within the 58-second captioned demo at `dist/rebuild-r11-demo.webm`.
+- No release blocker surfaced in the local checks. Screen-reader and physical-device installation checks are still open. R10 public deployment and the hosted sign-in, cold-start and rollback checks stay paused under the zero-charge decision. R11 is in progress until the formal scope freeze on 18 December.
+- Naveen can review and merge PR #23. Use the local recording for the demo and carry the open checks into the 18 December freeze. Keep the TypeScript ranking fixture as the R12 baseline.
+
 ## M4 local preview
 
 - **R09 is complete. R10 public deployment is paused.** Naveen chose to keep the preview local. GitHub showed zero preview deployments. CI on `main` at `95aa039` verified and published the image and skipped deployment. The recorded bandwidth billing constraint still applies. [CI run](https://github.com/imnot-naveen/rebuild/actions/runs/46832184567) · [Preview decision](PREVIEW.md)
 - The assistant extended the release smoke check to cover the browser preflights for resident submission (`POST`) and stock adjustment (`PATCH`), including JSON and idempotency headers. The local Linux preview image passed on fresh Compose databases. In separate failure cases, the check exited unsuccessfully when the server omitted `POST`, `PATCH` or `Idempotency-Key`.
 - Both workspace builds, all 30 committed API tests and the Chrome Playwright journey on the `main` baseline passed. The resident recovered a draft, submitted it and saw the fulfilled delivery. [PR #23](https://github.com/imnot-naveen/rebuild/pull/23) records the additional acceptance journey and the local demo recording. Focused time was unmeasured.
-- **Next action.** Review the local release checks and PR #23. Use the recorded walkthrough for the demo and confirm the feature freeze on 18 December. Hosted sign-in, cold start and rollback remain open until Naveen reopens public deployment.
 
 ## Previous milestone snapshot
 
