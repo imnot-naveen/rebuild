@@ -1,6 +1,6 @@
-# Rebuild status
+# Rebuild status · 7 December 2026
 
-## M4 local preview · 7 December 2026
+## M4 local preview
 
 - **R09 is complete. R10 public deployment is paused.** Naveen chose to keep the preview local. GitHub showed zero preview deployments. CI on `main` at `95aa039` verified and published the image and skipped deployment. The recorded bandwidth billing constraint still applies. [CI run](https://github.com/imnot-naveen/rebuild/actions/runs/46832184567) · [Preview decision](PREVIEW.md)
 - The assistant extended the release smoke check to cover the browser preflights for resident submission (`POST`) and stock adjustment (`PATCH`), including JSON and idempotency headers. The local Linux preview image passed on fresh Compose databases. In separate failure cases, the check exited unsuccessfully when the server omitted `POST`, `PATCH` or `Idempotency-Key`.
