@@ -16,6 +16,21 @@ async function get(url, options) {
   return fetch(url, { redirect: 'error', signal: AbortSignal.timeout(12_000), ...options });
 }
 
+async function checkPreflight(url, webOrigin, method, headers) {
+  const response = await get(url, { method: 'OPTIONS', headers: {
+    Origin: webOrigin, 'Access-Control-Request-Method': method,
+    'Access-Control-Request-Headers': headers.join(', '),
+  } });
+  assert.equal(response.status, 204, `Expected a successful preflight for ${method} ${url}`);
+  assert.equal(response.headers.get('access-control-allow-origin'), webOrigin);
+  const methods = (response.headers.get('access-control-allow-methods') ?? '').split(',').map((s) => s.trim());
+  assert(methods.includes(method), `Preflight did not allow ${method} on ${url}`);
+  const allowed = (response.headers.get('access-control-allow-headers') ?? '').toLowerCase().split(',').map((s) => s.trim());
+  for (const header of headers) {
+    assert(allowed.includes(header), `Preflight did not allow ${header} on ${url}`);
+  }
+}
+
 async function waitFor(label, check) {
   const deadline = Date.now() + 110_000;
   for (;;) {
@@ -54,14 +69,15 @@ async function main() {
       assert.deepEqual(await response.json(), { status: 'ok', version });
     });
 
-    const access = `${apiOrigin}/v1/events/${sampleEvent}/access`;
-    const preflight = await get(access, { method: 'OPTIONS', headers: {
-      Origin: webOrigin, 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'authorization',
-    } });
-    assert.equal(preflight.status, 204);
-    assert.equal(preflight.headers.get('access-control-allow-origin'), webOrigin);
-    assert.match(preflight.headers.get('access-control-allow-headers') ?? '', /\bauthorization\b/i);
-    assert.equal((await get(access)).status, 401);
+    const event = `${apiOrigin}/v1/events/${sampleEvent}`;
+    const access = `${event}/access`;
+    const writeHeaders = ['authorization', 'content-type', 'idempotency-key'];
+    await checkPreflight(access, webOrigin, 'GET', ['authorization']);
+    await checkPreflight(`${event}/requests`, webOrigin, 'POST', writeHeaders);
+    await checkPreflight(`${event}/stock-lots/${sampleEvent}`, webOrigin, 'PATCH', writeHeaders);
+    const denied = await get(access, { headers: { Origin: webOrigin } });
+    assert.equal(denied.status, 401);
+    assert.equal(denied.headers.get('access-control-allow-origin'), webOrigin);
     assert.equal((await get(`${apiOrigin}/internal/events/${sampleEvent}/volunteers/${sampleEvent}`)).status, 404);
     assert.equal((await get(`${apiOrigin}/internal/matching/rank`, { method: 'POST' })).status, 404);
     console.log('Operations CORS, authentication and private routing verified');
