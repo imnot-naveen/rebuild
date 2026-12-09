@@ -1,4 +1,12 @@
-# Rebuild status · 7 December 2026
+# Rebuild status · 8 December 2026
+
+## December 9 release review · completed on December 8
+
+- The assistant reviewed [PR #23](https://github.com/imnot-naveen/rebuild/pull/23) and verified that it had merged into `main` at `9e6ef72`. GitHub Actions passed verification and published the tested image. The deploy job was skipped under the local-only decision. [GitHub Actions run](https://github.com/imnot-naveen/rebuild/actions/runs/47967484578)
+- A fresh lockfile install on Node.js 24.18.1 built both workspaces. PostgreSQL 17.11 and PostGIS 3.7.0 accepted both migration sets and a repeat run. All 30 API checks passed, including the TypeScript ranking fixture. Both Playwright journeys passed in Chrome and Edge against local services with synthetic sign-in.
+- At 320 px, Chrome's accessibility tree exposed the resident form landmark, labels, required state, the focused invalid field and its error, and the draft save message in a polite live region. The coordinator could open a request with the keyboard and land on its detail heading. The volunteer assignment landmark and heading were present.
+- Chrome 158 on Windows accepted the manifest and installed the local PWA using a temporary profile. With Chrome set to open the app in a standalone window, the app opened at its start URL and reloaded from the service worker cache with the window offline. The temporary installation was removed after the check.
+- The exercised local paths surfaced no release blocker. Spoken screen-reader output and installation on a physical phone remain open. Hosted sign-in, cold start and rollback are still paused. Use the existing local demo recording and the versioned TypeScript ranking fixture for the December 18 freeze. R11 remains in progress until then. Focused time was unmeasured.
 
 ## December 8 local release review · completed on December 7
 
