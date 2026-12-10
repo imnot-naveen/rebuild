@@ -1,5 +1,16 @@
 # Rebuild status · 10 December 2026
 
+## M5 follow-up · offline reload and emulated phone · 10 December
+
+- A cold offline reload with an Auth0 session cookie could stall on the sign-in loading message. Auth0 now starts after reconnection on a cold offline launch, and an existing signed-in session can still save drafts when connectivity drops. Both workspaces built, and both committed Playwright journeys passed in Chrome and Edge with the retained-cookie regression.
+- Chrome emulating a Pixel 7 exposed the resident field labels, parsed the standalone manifest without errors, fit the 412 px viewport, saved a draft by touch, loaded the service-worker shell offline, and recovered the draft after reconnection and sign-in. The computer-use session ended before Narrator speech could be verified. Physical-phone installation and offline launch remain open. The formal scope freeze is still due 18 December.
+
+## M6, 18–22 January · Kubernetes and benchmark setup completed early on 10 December
+
+- Deployed the actual preview API and PostGIS into isolated kind with a migration job, probes, resource limits, configuration and secrets. On Kubernetes 1.29.2, the release smoke verified readiness at revision `246f84a`, CORS, authentication and private routing. An image listening on the wrong port failed its probes and exceeded the rollout deadline after 45.9 seconds. The previous pod continued serving. Rollback returned the deployment to the previous image in 0.5 seconds, and the release smoke passed during the failed rollout and after rollback. These are local measurements, and rollback reused the healthy replica. See the [kind rehearsal](../deploy/kind/README.md).
+- The [benchmark setup](../benchmarks/matching/README.md) uses the committed ranking fixture and deterministic batches of four requests. The GCC 11.2 C++20 generator and TypeScript emitted identical inputs at 1k, 10k and 100k offers per request. Two Node.js 24.18.1 runs on a Ryzen 7 6800H produced the same ranking hashes, with batch p95 of 2.4–2.6 ms, 32.9–34.2 ms and 504–595 ms respectively. These are local TypeScript baselines. Naveen’s next matching exercise is the C++ ranker against the reference fixture, followed by equivalent timings and the native integration decision.
+- The database backup and restore rehearsal below completes the remaining M6 delivery-plan work. The January research-capacity review and M7 comparison, load evidence and portfolio work remain open. Focused time was unmeasured.
+
 ## M5, 14–18 December · local acceptance completed early on 10 December
 
 - Both migration sets applied and accepted a repeat run on disposable PostgreSQL 17.11 and PostGIS 3.7.0. All 30 API checks passed, including the versioned TypeScript ranking fixture. Both Playwright journeys passed in Chrome and Edge with synthetic sign-in against the local services. The journeys cover offline draft recovery and retry, role isolation, stock contention, partial delivery and reallocation, narrow keyboard workflows, stale coordinator views and manual review when duplicate scoring is unavailable.
@@ -8,7 +19,7 @@
 ## M6, 18–22 January · database recovery rehearsal completed early on 10 December
 
 - Dumped Operations and Access with PostgreSQL custom-format archives and restored both into fresh databases with `pg_restore --exit-on-error --single-transaction`. Matching source and restored rows verified request quantity, status and geography, stock balances and geography, resident event membership, and the applied migration counts. The local Operations dump and restore took 0.78 s and 1.23 s. Access took 0.43 s and 0.35 s. These measurements cover one small synthetic rehearsal and include Docker command overhead.
-- A GCC 11.2 C++20 syntax check passed. The R12 benchmark and Kubernetes rollout and rollback still need implementation and verification. Review January capacity at the planned checkpoint. Focused time was unmeasured.
+- At this recovery checkpoint, a GCC 11.2 C++20 syntax check passed. Focused time was unmeasured.
 
 ## Friday 11 December · M4 closeout brought forward to 10 December
 
