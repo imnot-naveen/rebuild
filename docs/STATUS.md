@@ -1,4 +1,14 @@
-# Rebuild status · 9 December 2026
+# Rebuild status · 10 December 2026
+
+## Friday 11 December · M4 closeout brought forward to 10 December
+
+- Confirmed that [PR #26](https://github.com/imnot-naveen/rebuild/pull/26) merged at `246f84a`. Compared with the December 9 acceptance baseline at `9e6ef72`, only this status file changed. A fresh lockfile install on Node.js 24.18.1 built both workspaces, and the TypeScript ranking fixture passed. The December 9 review supplies the full API and browser evidence.
+- R09 is complete and the M4 local preview has been demonstrated. The public preview gate remains open under the zero-charge decision. R10 stays paused, including hosted sign-in, cold start and rollback. See the [preview decision](PREVIEW.md).
+
+## Saturday 12 December · release handoff reviewed on 10 December
+
+- Saturday had no Rebuild build session in the delivery plan. For the review handoff, the assistant played the 58-second local demo in Chrome and verified seeking to 30 seconds. Use `dist/rebuild-r11-demo.webm` from the primary checkout and keep the [versioned TypeScript ranking fixture](../apps/api/test/fixtures/ranking-distance-first-v1.json) as the R12 baseline.
+- At the 18 December feature freeze, record the outcome of any spoken screen-reader and physical-phone install and offline launch checks. Both remain open. Keep the web dependency findings from the December 10 entry on the public-use follow-up list. R11 remains in progress until the freeze. Focused time was unmeasured.
 
 ## December 10 freeze preparation · completed on December 9
 
