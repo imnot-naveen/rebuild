@@ -90,9 +90,10 @@ test('a resident draft becomes a verified request and a fulfilled delivery', asy
         await form.getByLabel('Longitude').fill('79.861');
         await button(form, 'Save draft').click();
         await expect(form.getByText('Draft saved on this device.')).toBeVisible();
-        await resident.context().clearCookies();
         await resident.reload();
         await expect(resident.getByText(/Reconnect and sign in to open your saved draft/)).toBeVisible();
+        // The synthetic login fixture only handles interactive Auth0 redirects.
+        await resident.context().clearCookies();
         await resident.context().setOffline(false);
         await signIn(resident);
         await expect(form.getByLabel('Description')).toHaveValue(description);

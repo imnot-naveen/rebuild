@@ -1,0 +1,7 @@
+# Matching benchmark setup
+
+Run `npm run build --workspace @rebuild/api` and then `node benchmarks/matching/typescript.cjs` from the repository root. The runner verifies the committed ranking fixture, then times four-request batches with 1,000, 10,000 and 100,000 offers per request. Five warm-up batches precede 30 timed batches per size. It reports batch latency, throughput, process RSS sampled after each batch, and an untimed SHA-256 of the ranked outputs. Use a fresh process for each repeat and record the hardware and compiler/runtime settings. Measure serialization and data transfer separately during integration.
+
+To compare inputs, run `node benchmarks/matching/typescript.cjs --emit-inputs 1000`. Build the C++20 generator with `g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic benchmarks/matching/workload.cpp -o dist/rebuild-workload.exe` and run it with the same offer count. Both emit four consecutive requests as tab-separated need, lot ID, distance in metres and available quantity. Normalize line endings for byte comparisons.
+
+Naveen’s first C++ exercise is the pure ranking function. Use the versioned fixture and match the TypeScript reference’s policy version, coverage, lot-ID tie break and explanation strings. Exercise reversed input order, ties, and quantity and distance bounds before timing. Keep production’s 100-candidate cap for integration comparisons. The larger datasets stress the standalone ranking function.
