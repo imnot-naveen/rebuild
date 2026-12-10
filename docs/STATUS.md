@@ -1,4 +1,10 @@
-# Rebuild status · 8 December 2026
+# Rebuild status · 9 December 2026
+
+## December 10 freeze preparation · completed on December 9
+
+- The assistant verified that [PR #25](https://github.com/imnot-naveen/rebuild/pull/25) merged at `4064152`. Compared with `9e6ef72`, the only tracked change is this status file. On Node.js 24.18.1 a fresh `npm ci` built both workspaces and the [TypeScript ranking fixture](../apps/api/test/fixtures/ranking-distance-first-v1.json) passed. The 58-second demo file is available at `dist/rebuild-r11-demo.webm` in the primary checkout. The December 9 review remains the evidence for API and browser acceptance.
+- The install audit reported high-severity findings in the web workspace through `@huggingface/transformers` and its `sharp` and `onnxruntime-node → tar` dependencies. The API preview Dockerfile installs the API workspace alone, and the browser worker uses the text feature-extraction pipeline. No issue surfaced in the exercised local demo workflows. Track the dependency update and verify exposure and compatibility before public use. [Sharp advisory](https://github.com/advisories/GHSA-wq5f-xc86-pv6w) · [Tar advisory](https://github.com/advisories/GHSA-7c32-79xj-j3jp)
+- For the December 18 freeze, record spoken screen-reader behavior and a physical-phone install and offline launch if those checks are available. If either remains open, carry it forward explicitly as a verification gap in the local demo. Public deployment, hosted sign-in, cold start and rollback remain paused under the zero-charge decision. Confirm the scope freeze on December 18 and use the versioned TypeScript fixture for R12. R11 remains in progress. Focused time was unmeasured.
 
 ## December 9 release review · completed on December 8
 
