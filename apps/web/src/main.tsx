@@ -81,6 +81,10 @@ function EventRequests({ eventId, getToken }: { eventId: string; getToken: GetTo
   );
 }
 
+function OfflineSignIn() {
+  return <p role="status">You’re offline. Reconnect and sign in to open your saved draft.</p>;
+}
+
 function Account() {
   const {
     isLoading, isAuthenticated, error, user, loginWithRedirect, logout, getAccessTokenSilently,
@@ -88,7 +92,7 @@ function Account() {
   const online = useOnline();
   const getToken = useCallback(() => getAccessTokenSilently(), [getAccessTokenSilently]);
 
-  if (isLoading) {
+  if (isLoading && online) {
     return <p role="status">Checking your sign-in status…</p>;
   }
 
@@ -113,7 +117,7 @@ function Account() {
     );
   }
 
-  if (!online) return <p role="status">You’re offline. Reconnect and sign in to open your saved draft.</p>;
+  if (!online) return <OfflineSignIn />;
 
   return (
     <>
@@ -131,18 +135,33 @@ function Account() {
   );
 }
 
+function ConfiguredAccount() {
+  const online = useOnline();
+  const [started, setStarted] = useState(online);
+
+  useEffect(() => {
+    if (online) setStarted(true);
+  }, [online]);
+
+  if (!started) return <OfflineSignIn />;
+
+  return (
+    <Auth0Provider
+      domain={auth0Domain}
+      clientId={auth0ClientId}
+      authorizationParams={{ redirect_uri: homeUrl, audience: auth0Audience || undefined }}
+    >
+      <Account />
+    </Auth0Provider>
+  );
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <main>
       <h1>Rebuild</h1>
       {auth0Domain && auth0ClientId ? (
-        <Auth0Provider
-          domain={auth0Domain}
-          clientId={auth0ClientId}
-          authorizationParams={{ redirect_uri: homeUrl, audience: auth0Audience || undefined }}
-        >
-          <Account />
-        </Auth0Provider>
+        <ConfiguredAccount />
       ) : (
         <p role="status">Sign-in has not been configured.</p>
       )}
