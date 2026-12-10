@@ -1,5 +1,15 @@
 # Rebuild status · 10 December 2026
 
+## M5, 14–18 December · local acceptance completed early on 10 December
+
+- Both migration sets applied and accepted a repeat run on disposable PostgreSQL 17.11 and PostGIS 3.7.0. All 30 API checks passed, including the versioned TypeScript ranking fixture. Both Playwright journeys passed in Chrome and Edge with synthetic sign-in against the local services. The journeys cover offline draft recovery and retry, role isolation, stock contention, partial delivery and reallocation, narrow keyboard workflows, stale coordinator views and manual review when duplicate scoring is unavailable.
+- Local acceptance and demo preparation are complete. The plan schedules M5 as one milestone window. The formal freeze remains due 18 December. Spoken screen-reader behavior and physical-phone install and offline launch remain unverified. Hosted preview remains paused.
+
+## M6, 18–22 January · database recovery rehearsal completed early on 10 December
+
+- Dumped Operations and Access with PostgreSQL custom-format archives and restored both into fresh databases with `pg_restore --exit-on-error --single-transaction`. Matching source and restored rows verified request quantity, status and geography, stock balances and geography, resident event membership, and the applied migration counts. The local Operations dump and restore took 0.78 s and 1.23 s. Access took 0.43 s and 0.35 s. These measurements cover one small synthetic rehearsal and include Docker command overhead.
+- A GCC 11.2 C++20 syntax check passed. The R12 benchmark and Kubernetes rollout and rollback still need implementation and verification. Review January capacity at the planned checkpoint. Focused time was unmeasured.
+
 ## Friday 11 December · M4 closeout brought forward to 10 December
 
 - Confirmed that [PR #26](https://github.com/imnot-naveen/rebuild/pull/26) merged at `246f84a`. Compared with the December 9 acceptance baseline at `9e6ef72`, only this status file changed. A fresh lockfile install on Node.js 24.18.1 built both workspaces, and the TypeScript ranking fixture passed. The December 9 review supplies the full API and browser evidence.
